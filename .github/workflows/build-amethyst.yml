@@ -52,10 +52,10 @@ jobs:
 
       - name: Build AMETHYST Release APK (arm64)
         run: |
-          chmod +x gradlew scripts/build_all_apks.sh
-          ./scripts/build_all_apks.sh --release --app-id "ai.amthyst" --app-name "AMETHYST"
-          APK_FILE=$(ls output/AntiGem-*.apk | head -n 1)
-          cp "$APK_FILE" output/AMETHYST.apk
+          chmod +x gradlew
+          ./gradlew :app:assembleRelease -PappId=ai.amthyst -PappName=AMETHYST -Pabi=arm64 -Pnetcap=bundle
+          mkdir -p output
+          cp app/build/outputs/apk/release/antiGem-release.apk output/AMETHYST.apk
           ls -lh output/AMETHYST.apk
 
       - name: Upload AMETHYST APK Artifact

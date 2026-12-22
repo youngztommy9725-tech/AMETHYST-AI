@@ -3,192 +3,1278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMETHYST AI — Siêu Trợ Lý AI Cá Nhân Trên Android</title>
+  <title>AMETHYST AI — ANTIGRAVITY MOBILE AGENT</title>
   <meta name="description" content="AMETHYST AI Pro Edition: 23+ Siêu Model AI (Gemini Neon, Carbon, Helium, Claude Opus 5.5), 5 chế độ trợ lý 1 chạm, tích hợp Linux Terminal & Trình sửa Code trên Android." />
+  <meta name="theme-color" content="#05030a" />
   <link rel="icon" type="image/png" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #07050f;
-      --surface: rgba(22, 17, 43, 0.72);
-      --border: rgba(192, 132, 252, 0.25);
-      --primary: #c084fc;
-      --accent: #f472b6;
+      --bg-void: #040208;
+      --bg-deep: #070410;
+      --bg-card: rgba(16, 10, 30, 0.88);
+      --bg-card-solid: #110b21;
+
+      --gold-pure: #fff3d1;
+      --gold-light: #f6e4b5;
+      --gold: #d9b671;
+      --gold-deep: #9f7934;
+
+      --amethyst-bright: #f0dbff;
+      --amethyst: #c084fc;
+      --amethyst-vivid: #a855f7;
+      --amethyst-mid: #7e22ce;
+      --amethyst-dark: #3b0764;
       --cyan: #67e8f9;
-      --text: #f8f6ff;
-      --muted: #b4a9d6;
+      --emerald: #4ade80;
+
+      --border-subtle: rgba(217, 182, 113, 0.16);
+      --border-strong: rgba(246, 228, 181, 0.45);
+      --border-violet: rgba(192, 132, 252, 0.3);
+
+      --text-main: #fcfaff;
+      --text-soft: #cdc3e2;
+      --text-muted: #8b7fa8;
+
+      --font-royal: "Cinzel", "Playfair Display", Georgia, serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", monospace;
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg-void); }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: var(--font-sans);
+      background: var(--bg-void);
+      color: var(--text-main);
+      line-height: 1.65;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .aura {
+
+    ::selection { background: rgba(168, 85, 247, 0.42); color: var(--gold-pure); }
+
+    /* =====================================================================
+       OPTIMIZED GPU-LIGHT BACKDROP (ZERO FE-TURBULENCE / ZERO FULLSCREEN REPAINT)
+    ===================================================================== */
+    #vfx-canvas {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .nebula-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
       background:
-        radial-gradient(600px circle at 20% 10%, rgba(168, 85, 247, 0.22), transparent 60%),
-        radial-gradient(500px circle at 85% 25%, rgba(236, 72, 153, 0.16), transparent 55%),
-        radial-gradient(650px circle at 50% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
-        var(--bg);
+        radial-gradient(620px circle at 20% 18%, rgba(147, 51, 234, 0.22), transparent 60%),
+        radial-gradient(520px circle at 82% 24%, rgba(217, 182, 113, 0.11), transparent 55%),
+        radial-gradient(680px circle at 50% 88%, rgba(88, 28, 135, 0.26), transparent 60%),
+        radial-gradient(460px circle at 78% 76%, rgba(103, 232, 249, 0.08), transparent 55%),
+        var(--bg-void);
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .grid-floor {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(217, 182, 113, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(192, 132, 252, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 15%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 15%, transparent 80%);
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 999;
+      background: linear-gradient(90deg, var(--amethyst-mid), var(--amethyst), var(--gold-light), var(--cyan));
+      will-change: transform;
+    }
+
+    /* =====================================================================
+       FAST CRYSTAL PRELOADER
+    ===================================================================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 45%, #140926 0%, #040208 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      transition: opacity 0.45s var(--ease-luxury), visibility 0.45s ease;
+    }
+    #preloader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+    .loader-crystal { width: 64px; height: 64px; position: relative; display: grid; place-items: center; }
+    .loader-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1.5px solid transparent; border-top-color: var(--gold-light); border-right-color: var(--amethyst);
+      animation: spin 1s linear infinite;
+    }
+    .loader-ring-2 {
+      position: absolute; inset: 8px; border-radius: 50%;
+      border: 1px solid transparent; border-bottom-color: var(--cyan); border-left-color: var(--gold);
+      animation: spin-rev 1.5s linear infinite;
+    }
+    .loader-gem {
+      width: 20px; height: 20px;
+      background: linear-gradient(135deg, var(--gold-pure), var(--amethyst), var(--amethyst-mid));
+      transform: rotate(45deg);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.85);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin-rev { to { transform: rotate(-360deg); } }
+
+    .loader-text { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3.2px; color: var(--gold-light); text-transform: uppercase; }
+    .loader-bar { width: 170px; height: 2px; background: rgba(255, 255, 255, 0.08); border-radius: 99px; overflow: hidden; }
+    .loader-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amethyst), var(--gold-pure)); animation: load-fill 0.55s var(--ease-luxury) forwards; }
+    @keyframes load-fill { to { width: 100%; } }
+
+    /* =====================================================================
+       CUSTOM LUXURY CURSOR (DESKTOP FINE POINTER ONLY)
+    ===================================================================== */
+    .cursor-dot, .cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998;
+      border-radius: 50%; transform: translate(-50%, -50%); display: none;
+    }
+    @media (pointer: fine) { .cursor-dot, .cursor-ring { display: block; } }
+    .cursor-dot { width: 6px; height: 6px; background: var(--gold-pure); box-shadow: 0 0 10px var(--gold-light); }
+    .cursor-ring {
+      width: 32px; height: 32px; border: 1px solid rgba(246, 228, 181, 0.45);
+      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
+    }
+    .cursor-ring.active { width: 50px; height: 50px; border-color: var(--gold-pure); }
+
+    /* =====================================================================
+       LAYOUT & NAV (ONLY NAV + HUD USE LIGHT BLUR)
+    ===================================================================== */
+    .container { max-width: 1140px; margin: 0 auto; padding: 20px 22px 96px; position: relative; z-index: 2; }
+
     nav {
+      position: sticky; top: 14px; z-index: 80;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 18px; border-radius: 18px;
-      background: rgba(18, 13, 36, 0.75); border: 1px solid var(--border);
-      backdrop-filter: blur(16px); margin-bottom: 44px;
+      padding: 10px 16px; border-radius: 999px;
+      background: rgba(10, 6, 20, 0.84);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 50px;
+      transition: border-color 0.25s ease, background 0.25s ease;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.8px; font-size: 18px; }
-    .brand img { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(192,132,252,0.5); }
-    .badge {
-      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;
-      background: linear-gradient(90deg, rgba(168,85,247,0.35), rgba(236,72,153,0.35));
-      border: 1px solid rgba(192,132,252,0.5); color: #f3e8ff;
+    nav.scrolled { background: rgba(8, 4, 17, 0.94); border-color: rgba(217, 182, 113, 0.3); }
+
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-main); }
+    .brand-avatar {
+      width: 36px; height: 36px; border-radius: 50%; padding: 2px;
+      background: linear-gradient(135deg, var(--gold-light), var(--amethyst));
     }
-    .nav-tg {
-      color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 600;
-      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(103,232,249,0.4);
-      background: rgba(16, 32, 58, 0.6);
-    }
-    .hero { text-align: center; padding: 12px 0 36px; }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
-      background: rgba(22, 17, 43, 0.8); border: 1px solid var(--border);
-      font-size: 12px; font-weight: 600; color: #e9d5ff; margin-bottom: 22px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; }
-    .hero-logo {
-      width: 112px; height: 112px; border-radius: 28px; margin: 0 auto 22px; display: block;
-      border: 2px solid rgba(192,132,252,0.65);
-      box-shadow: 0 0 48px rgba(168,85,247,0.45);
-      animation: float 4s ease-in-out infinite;
-    }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    h1 {
-      font-size: clamp(32px, 6vw, 54px); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff, #f3e8ff, #c084fc);
+    .brand-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; background: #0c0619; }
+    .brand-name {
+      font-family: var(--font-royal); font-weight: 700; letter-spacing: 2.6px; font-size: 16px;
+      background: linear-gradient(90deg, #ffffff, var(--gold-light));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      margin-bottom: 14px;
     }
-    .subtitle { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 16px; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 18px; }
+    .badge-pro {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 1.6px;
+      padding: 3px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(217, 182, 113, 0.22), rgba(147, 51, 234, 0.3));
+      border: 1px solid rgba(246, 228, 181, 0.5); color: var(--gold-pure);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-link { color: var(--text-soft); text-decoration: none; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 999px; transition: color 0.2s ease, background 0.2s ease; }
+    .nav-link:hover { color: var(--gold-pure); background: rgba(217, 182, 113, 0.08); }
+    .nav-tg {
+      display: inline-flex; align-items: center; gap: 7px; color: var(--gold-pure); text-decoration: none;
+      font-size: 12.5px; font-weight: 600; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid rgba(217, 182, 113, 0.42);
+      background: linear-gradient(135deg, rgba(217, 182, 113, 0.14), rgba(147, 51, 234, 0.18));
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-tg:hover { border-color: var(--gold-pure); transform: translateY(-1px); }
+
+    /* =====================================================================
+       HERO SECTION
+    ===================================================================== */
+    .hero { text-align: center; padding: 8px 0 38px; position: relative; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px;
+      background: rgba(16, 10, 32, 0.9); border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.9px; color: var(--gold-light);
+      margin-bottom: 32px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+    .orbital-stage { position: relative; width: 214px; height: 214px; margin: 0 auto 24px; display: grid; place-items: center; }
+    .orbit-ring { position: absolute; border-radius: 50%; pointer-events: none; will-change: transform; }
+    .orbit-ring.r1 { width: 208px; height: 208px; border: 1px dashed rgba(217, 182, 113, 0.26); animation: spin 28s linear infinite; }
+    .orbit-ring.r1::after {
+      content: ""; position: absolute; top: -4px; left: 50%; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--gold-pure); box-shadow: 0 0 10px var(--gold-light);
+    }
+    .orbit-ring.r2 {
+      width: 174px; height: 174px; border: 1px solid rgba(192, 132, 252, 0.22);
+      border-top-color: var(--amethyst-bright); border-bottom-color: var(--gold);
+      animation: spin-rev 16s linear infinite;
+    }
+
+    .logo-pedestal {
+      position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center;
+      animation: float-royal 5s ease-in-out infinite; will-change: transform;
+    }
+    .logo-pedestal::before {
+      content: ""; position: absolute; inset: -3px; border-radius: 33px;
+      background: linear-gradient(135deg, var(--gold-pure), var(--amethyst), var(--cyan), var(--gold-pure));
+    }
+    .logo-pedestal::after {
+      content: ""; position: absolute; inset: -28px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.36), rgba(217, 182, 113, 0.12) 48%, transparent 72%);
+      z-index: -1;
+    }
+    @keyframes float-royal { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    .logo-inner { position: relative; width: 126px; height: 126px; border-radius: 30px; background: #0b0616; padding: 4px; z-index: 2; }
+    .hero-logo { width: 100%; height: 100%; border-radius: 26px; display: block; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.16); }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 4px;
+      color: var(--gold); margin-bottom: 14px; display: inline-flex; align-items: center; gap: 10px;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after { content: ""; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .hero-eyebrow::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    h1 {
+      font-family: var(--font-royal); font-size: clamp(32px, 6.2vw, 66px); font-weight: 800; line-height: 1.1;
+      letter-spacing: 0.02em; color: #ffffff; margin-bottom: 22px;
+      text-shadow: 0 10px 36px rgba(147, 51, 234, 0.3);
+    }
+
+    .headline-accent {
+      display: inline-block; font-family: var(--font-serif); font-style: italic; font-weight: 800;
+      background: linear-gradient(100deg, var(--gold-pure) 0%, var(--gold) 25%, #ffffff 50%, var(--amethyst-bright) 78%, var(--gold-pure) 100%);
+      background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: liquid-gold 7s linear infinite;
+    }
+    @keyframes liquid-gold { to { background-position: 220% center; } }
+
+    .subtitle { max-width: 710px; margin: 0 auto 36px; color: var(--text-soft); font-size: 16.5px; font-weight: 300; line-height: 1.8; }
+    .subtitle strong { color: var(--gold-pure); font-weight: 500; }
+
+    .cta-group { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-bottom: 26px; }
+    .magnetic-btn {
+      position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+      border-radius: 999px; text-decoration: none; font-size: 15px; cursor: pointer;
+      transition: transform 0.2s var(--ease-luxury), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
     .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 14px;
-      background: linear-gradient(90deg, #9333ea, #c026d3); color: #fff; text-decoration: none;
-      font-weight: 800; font-size: 15px; box-shadow: 0 10px 30px rgba(147,51,234,0.45);
-      border: 1px solid rgba(233,213,255,0.45); transition: transform .15s ease;
+      overflow: hidden; padding: 17px 36px;
+      background: linear-gradient(135deg, #581c87 0%, #9333ea 48%, #7e22ce 75%, #4c1d95 100%);
+      color: #ffffff; font-weight: 700; letter-spacing: 0.3px;
+      border: 1px solid rgba(246, 228, 181, 0.65);
+      box-shadow: 0 14px 38px rgba(126, 34, 206, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
-    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -130%; width: 70%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 243, 209, 0.38), transparent);
+      transform: skewX(-24deg); animation: shimmer 4.2s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0%, 58% { left: -130%; } 100% { left: 165%; } }
+    .btn-primary:hover { border-color: var(--gold-pure); box-shadow: 0 18px 46px rgba(147, 51, 234, 0.68); }
+
     .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px; padding: 15px 24px; border-radius: 14px;
-      background: var(--surface); color: var(--text); text-decoration: none;
-      font-weight: 700; font-size: 15px; border: 1px solid var(--border);
+      padding: 17px 30px; background: rgba(18, 12, 35, 0.88); color: var(--gold-light);
+      font-weight: 600; border: 1px solid var(--border-subtle);
     }
-    .meta { font-size: 12.5px; color: var(--muted); }
-    .section-title { font-size: 24px; font-weight: 800; margin: 48px 0 18px; text-align: center; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; backdrop-filter: blur(12px);
+    .btn-secondary:hover { background: rgba(29, 19, 54, 0.96); border-color: var(--gold); }
+
+    .meta-row { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; font-size: 12.5px; color: var(--text-muted); }
+    .meta-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .meta-diamond { color: var(--gold); font-size: 9px; }
+
+    /* =====================================================================
+       METRICS & MARQUEE
+    ===================================================================== */
+    .metrics-ribbon {
+      display: grid; grid-template-columns: repeat(4, 1fr); margin: 46px 0 40px; padding: 26px 14px;
+      border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(90deg, transparent, rgba(217, 182, 113, 0.05), rgba(147, 51, 234, 0.05), transparent);
+      text-align: center; gap: 18px;
     }
-    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #fff; }
-    .card p { font-size: 13.5px; color: var(--muted); }
-    .tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 8px; letter-spacing: 0.6px; }
-    .steps {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      padding: 24px; margin-top: 20px;
+    .metric-val {
+      font-family: var(--font-royal); font-size: clamp(24px, 3.2vw, 34px); font-weight: 700;
+      background: linear-gradient(180deg, #ffffff 10%, var(--gold-light) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.15;
     }
-    .step { display: flex; gap: 14px; margin-bottom: 14px; }
-    .step:last-child { margin-bottom: 0; }
+    .metric-label { font-size: 12px; color: var(--text-muted); margin-top: 6px; letter-spacing: 0.4px; }
+
+    .marquee-wrap {
+      position: relative; overflow: hidden; margin: 10px -22px 64px; padding: 12px 0;
+      mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track { display: flex; gap: 12px; width: max-content; animation: marquee 32s linear infinite; will-change: transform; }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+    .m-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px;
+      background: rgba(18, 12, 34, 0.88); border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono); font-size: 12px; color: var(--amethyst-bright); white-space: nowrap;
+    }
+    .m-chip.gold { color: var(--gold-pure); border-color: rgba(217, 182, 113, 0.36); background: rgba(30, 20, 48, 0.9); }
+    .m-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+    /* =====================================================================
+       SECTION HEADERS & CONTENT-VISIBILITY FOR SMOOTH SCROLL
+    ===================================================================== */
+    section[id] { content-visibility: auto; contain-intrinsic-size: 620px; }
+    .section-head { text-align: center; margin: 74px 0 36px; }
+    .section-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 3.4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(28px, 4.2vw, 42px); font-weight: 700; color: var(--text-main); letter-spacing: -0.01em; }
+    .section-sub { max-width: 600px; margin: 12px auto 0; font-size: 14.5px; color: var(--text-muted); font-weight: 300; }
+    .ornament { width: 86px; height: 1px; margin: 18px auto 0; position: relative; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .ornament::after { content: "◆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 9px; color: var(--gold-pure); background: var(--bg-void); padding: 0 6px; }
+
+    /* =====================================================================
+       INTERACTIVE ANDROID MOCKUP & 5-MODE PANEL
+    ===================================================================== */
+    .showcase-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; }
+    .phone-stage { display: flex; justify-content: center; }
+    .phone-frame {
+      width: 100%; max-width: 372px; border-radius: 42px; padding: 11px;
+      background: linear-gradient(145deg, rgba(246, 228, 181, 0.42), rgba(147, 51, 234, 0.32), rgba(20, 12, 36, 0.95));
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .phone-screen {
+      background: linear-gradient(180deg, #0b0717 0%, #070410 100%);
+      border-radius: 32px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; min-height: 540px;
+    }
+    .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text-soft); position: relative; }
+    .phone-notch { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 82px; height: 18px; border-radius: 99px; background: #020105; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .phone-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 12px; border-bottom: 1px solid rgba(217, 182, 113, 0.14); background: rgba(19, 12, 36, 0.85); }
+    .phone-app-id { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.8px; color: var(--gold-pure); }
+    .phone-app-id span.mini-gem { width: 10px; height: 10px; background: linear-gradient(135deg, var(--gold-pure), var(--amethyst)); transform: rotate(45deg); }
+    .quota-badge { font-family: var(--font-mono); font-size: 10px; padding: 4px 9px; border-radius: 99px; background: rgba(74, 222, 128, 0.12); border: 1px solid rgba(74, 222, 128, 0.35); color: var(--emerald); }
+    .phone-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 12px; background: rgba(12, 7, 24, 0.94); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+    .p-tab { background: transparent; border: 1px solid transparent; color: var(--text-muted); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; padding: 7px 6px; border-radius: 10px; cursor: pointer; transition: all 0.2s ease; }
+    .p-tab.active { color: var(--gold-pure); background: linear-gradient(135deg, rgba(147, 51, 234, 0.28), rgba(217, 182, 113, 0.14)); border-color: rgba(217, 182, 113, 0.42); }
+    .phone-panel { display: none; flex: 1; padding: 14px; flex-direction: column; gap: 11px; }
+    .phone-panel.active { display: flex; }
+    .chat-model-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-model-btn { font-family: var(--font-mono); font-size: 10px; padding: 5px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(192, 132, 252, 0.22); color: var(--text-soft); cursor: pointer; transition: all 0.2s ease; }
+    .mini-model-btn.active { background: rgba(217, 182, 113, 0.18); border-color: var(--gold); color: var(--gold-pure); }
+    .chat-bubble { padding: 11px 13px; border-radius: 15px; font-size: 12.2px; line-height: 1.55; }
+    .chat-bubble.user { align-self: flex-end; max-width: 86%; background: linear-gradient(135deg, #6b21a8, #9333ea); color: #fff; border-bottom-right-radius: 4px; border: 1px solid rgba(246, 228, 181, 0.35); }
+    .chat-bubble.ai { align-self: flex-start; width: 100%; background: rgba(24, 16, 46, 0.92); color: var(--text-soft); border: 1px solid rgba(217, 182, 113, 0.2); border-bottom-left-radius: 4px; }
+    .chat-bubble.ai .ai-meta { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 9.5px; color: var(--gold); margin-bottom: 6px; }
+    .mini-code { margin-top: 8px; padding: 9px 10px; border-radius: 10px; background: #05030a; border: 1px solid rgba(192, 132, 252, 0.22); font-family: var(--font-mono); font-size: 10.5px; color: #e9d5ff; overflow-x: auto; white-space: pre; }
+    .mini-code .kw { color: var(--amethyst); } .mini-code .fn { color: var(--gold-light); } .mini-code .str { color: var(--cyan); }
+
+    .term-box { flex: 1; background: #040208; border: 1px solid rgba(192, 132, 252, 0.25); border-radius: 14px; padding: 12px; font-family: var(--font-mono); font-size: 11px; color: #d8b4fe; display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; }
+    .term-output { white-space: pre-wrap; line-height: 1.55; overflow-y: auto; max-height: 255px; }
+    .term-prompt { color: var(--gold-light); } .term-ok { color: var(--emerald); } .term-cyan { color: var(--cyan); }
+    .term-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .term-cmd-btn { font-family: var(--font-mono); font-size: 10px; padding: 5px 9px; border-radius: 8px; background: rgba(147, 51, 234, 0.18); border: 1px solid rgba(192, 132, 252, 0.35); color: var(--gold-pure); cursor: pointer; }
+    .term-cmd-btn:hover { background: rgba(217, 182, 113, 0.22); border-color: var(--gold-pure); }
+
+    .quota-card { padding: 12px; border-radius: 14px; background: rgba(24, 16, 46, 0.85); border: 1px solid rgba(217, 182, 113, 0.18); }
+    .quota-row-top { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 7px; }
+    .quota-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+    .quota-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--amethyst-mid), var(--amethyst), var(--gold-light)); }
+
+    .modes-showcase { display: flex; flex-direction: column; gap: 16px; }
+    .mode-pills-bar { display: flex; flex-wrap: wrap; gap: 9px; }
+    .mode-selector-btn {
+      padding: 10px 16px; border-radius: 999px; background: rgba(18, 12, 34, 0.88);
+      border: 1px solid var(--border-subtle); color: var(--text-soft); font-family: var(--font-sans);
+      font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+    }
+    .mode-selector-btn:hover { border-color: var(--gold); color: var(--gold-pure); }
+    .mode-selector-btn.active {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.38), rgba(217, 182, 113, 0.2));
+      border-color: var(--gold-pure); color: #ffffff;
+    }
+
+    .mode-detail-card {
+      padding: 26px; border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(22, 14, 42, 0.92), rgba(11, 7, 22, 0.95));
+      border: 1px solid rgba(217, 182, 113, 0.26);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .mode-detail-kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .mode-detail-title { font-family: var(--font-serif); font-size: 25px; font-weight: 700; color: #ffffff; margin-bottom: 10px; }
+    .mode-detail-desc { font-size: 14px; color: var(--text-soft); font-weight: 300; margin-bottom: 18px; line-height: 1.75; }
+    .mode-prompt-box { padding: 14px 16px; border-radius: 14px; background: rgba(5, 3, 12, 0.88); border: 1px solid rgba(192, 132, 252, 0.24); font-family: var(--font-mono); font-size: 12px; color: var(--amethyst-bright); line-height: 1.65; }
+
+    /* =====================================================================
+       BENTO FEATURE CARDS (GPU-FRIENDLY SOLID-TRANSLUCENT GLASS)
+    ===================================================================== */
+    .bento-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .holo-card {
+      position: relative; background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl); padding: 30px; overflow: hidden;
+      transition: transform 0.24s var(--ease-luxury), border-color 0.25s ease, box-shadow 0.25s ease;
+      --mx: 50%; --my: 50%;
+    }
+    .holo-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(246, 228, 181, 0.14), rgba(192, 132, 252, 0.08) 40%, transparent 70%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .holo-card::after {
+      content: ""; position: absolute; top: 0; left: 14%; right: 14%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(246, 228, 181, 0.55), rgba(192, 132, 252, 0.55), transparent);
+      opacity: 0.45;
+    }
+    .holo-card:hover::before { opacity: 1; }
+    .holo-card:hover { border-color: var(--border-strong); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5); }
+
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .icon-box {
+      width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(217, 182, 113, 0.18), rgba(147, 51, 234, 0.24));
+      border: 1px solid rgba(246, 228, 181, 0.36); color: var(--gold-pure);
+    }
+    .tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 1.3px; color: var(--gold-light); padding: 5px 11px; border-radius: 999px; background: rgba(217, 182, 113, 0.09); border: 1px solid rgba(217, 182, 113, 0.26); }
+    .holo-card h3 { font-family: var(--font-serif); font-size: 23px; font-weight: 700; margin-bottom: 10px; color: #ffffff; }
+    .holo-card p { font-size: 14.2px; color: var(--text-soft); font-weight: 300; line-height: 1.75; }
+    .card-bullets { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .card-bullets span { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 8px; background: rgba(147, 51, 234, 0.14); border: 1px solid rgba(192, 132, 252, 0.22); color: var(--amethyst-bright); }
+
+    /* =====================================================================
+       TIMELINE & FAQ
+    ===================================================================== */
+    .steps-wrap { position: relative; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 38px 36px; overflow: hidden; }
+    .steps-wrap::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-pure), var(--amethyst), transparent); }
+    .timeline-rail { position: relative; }
+    .timeline-beam-bg { position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: rgba(217, 182, 113, 0.14); }
+    .timeline-beam-fill { position: absolute; left: 21px; top: 22px; width: 2px; height: 0%; max-height: calc(100% - 44px); background: linear-gradient(180deg, var(--gold-pure), var(--amethyst), var(--cyan)); transition: height 0.2s ease-out; }
+    .step { position: relative; display: flex; gap: 22px; padding-bottom: 30px; z-index: 2; }
+    .step:last-child { padding-bottom: 0; }
     .step-num {
-      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-      background: linear-gradient(135deg, #9333ea, #ec4899);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #1b1033, #3b0764); border: 1px solid rgba(246, 228, 181, 0.6);
+      display: grid; place-items: center; font-family: var(--font-royal); font-weight: 700; font-size: 16px; color: var(--gold-pure);
     }
-    footer {
-      text-align: center; margin-top: 56px; padding-top: 24px;
-      border-top: 1px solid rgba(192,132,252,0.16); color: var(--muted); font-size: 13px;
+    .step-body h4 { font-size: 17px; font-weight: 600; color: #ffffff; margin-bottom: 5px; }
+    .step-body p { font-size: 14.3px; color: var(--text-soft); font-weight: 300; }
+    .step-body em { font-style: normal; color: var(--gold-pure); font-weight: 500; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.2s ease; }
+    .faq-item.open { border-color: rgba(246, 228, 181, 0.42); }
+    .faq-q { width: 100%; text-align: left; background: transparent; border: none; padding: 20px 24px; color: #ffffff; font-family: var(--font-sans); font-size: 15px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .faq-icon { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(217, 182, 113, 0.35); display: grid; place-items: center; color: var(--gold-light); font-family: var(--font-mono); font-size: 15px; flex-shrink: 0; transition: transform 0.25s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(217, 182, 113, 0.16); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease-luxury); }
+    .faq-a-inner { padding: 0 24px 20px; font-size: 14px; color: var(--text-soft); font-weight: 300; line-height: 1.75; }
+
+    /* =====================================================================
+       FINAL VAULT CTA (CLEAN STATIC GOLD-AMETHYST BORDER — ZERO MASK SPIN)
+    ===================================================================== */
+    .vault-cta {
+      position: relative; margin-top: 74px; padding: 52px 32px; border-radius: 32px; text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(147, 51, 234, 0.3), transparent 62%),
+        linear-gradient(160deg, rgba(22, 14, 42, 0.92), rgba(8, 5, 18, 0.96));
+      border: 1px solid rgba(246, 228, 181, 0.36);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.58);
+      overflow: hidden;
     }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .vault-cta h2 { font-family: var(--font-royal); font-size: clamp(26px, 4.5vw, 40px); margin-bottom: 14px; color: #ffffff; }
+    .vault-cta p { max-width: 560px; margin: 0 auto 30px; color: var(--text-soft); font-size: 15px; font-weight: 300; }
+
+    /* =====================================================================
+       FLOATING VFX HUD & FOOTER
+    ===================================================================== */
+    .vfx-hud {
+      position: fixed; right: 18px; bottom: 18px; z-index: 90;
+      display: flex; align-items: center; gap: 7px; padding: 7px 10px; border-radius: 999px;
+      background: rgba(10, 6, 22, 0.88); border: 1px solid rgba(217, 182, 113, 0.34);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    .hud-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--gold-light); font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .hud-btn:hover { background: rgba(147, 51, 234, 0.28); border-color: var(--gold-pure); color: #fff; }
+    .hud-btn.surge { background: linear-gradient(135deg, rgba(147, 51, 234, 0.45), rgba(217, 182, 113, 0.24)); border-color: rgba(246, 228, 181, 0.55); color: var(--gold-pure); }
+    .hud-btn.active { border-color: var(--emerald); color: var(--emerald); }
+
+    footer { text-align: center; margin-top: 72px; padding-top: 30px; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 13px; }
+    .footer-brand { font-family: var(--font-royal); letter-spacing: 3.6px; font-size: 14px; color: var(--gold-light); margin-bottom: 10px; }
+    footer a { color: var(--gold-light); text-decoration: none; font-weight: 500; border-bottom: 1px solid rgba(217, 182, 113, 0.36); padding-bottom: 1px; }
+    footer a:hover { color: #ffffff; border-color: #ffffff; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s var(--ease-luxury), transform 0.65s var(--ease-luxury); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .showcase-grid { grid-template-columns: 1fr; gap: 30px; }
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      nav { padding: 9px 12px; margin-bottom: 34px; }
+      .nav-link { display: none; }
+      .metrics-ribbon { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+      .steps-wrap { padding: 26px 20px; }
+      .cta-group { flex-direction: column; align-items: stretch; }
+      .magnetic-btn { width: 100%; }
+      .vfx-hud { right: 10px; bottom: 10px; left: 10px; justify-content: center; }
+      .container { padding-bottom: 112px; }
+    }
   </style>
 </head>
 <body>
-  <div class="aura"></div>
+  <div id="preloader" aria-hidden="true">
+    <div class="loader-crystal">
+      <div class="loader-ring"></div>
+      <div class="loader-ring-2"></div>
+      <div class="loader-gem"></div>
+    </div>
+    <div class="loader-text">AMETHYST // ANTIGRAVITY ENGINE</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="nebula-layer"></div>
+  <div class="grid-floor"></div>
+  <canvas id="vfx-canvas"></canvas>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
   <div class="container">
-    <nav>
-      <div class="brand">
-        <img src="logo.png" alt="AMETHYST" />
-        <span>AMETHYST</span>
-        <span class="badge">PRO</span>
+    <nav id="mainNav">
+      <a class="brand" href="#">
+        <div class="brand-avatar">
+          <img src="logo.png" alt="AMETHYST" onerror="this.style.display='none'" />
+        </div>
+        <span class="brand-name">AMETHYST</span>
+        <span class="badge-pro">PRO</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#preview">Trải nghiệm</a>
+        <a class="nav-link" href="#features">Tính năng</a>
+        <a class="nav-link" href="#install">Cài đặt</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-tg" href="https://t.me/kryptxyz" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          @kryptxyz
+        </a>
       </div>
-      <a class="nav-tg" href="https://t.me/kryptxyz" target="_blank">Telegram @kryptxyz</a>
     </nav>
 
-    <section class="hero">
-      <div class="status-pill"><span class="dot"></span> AMETHYST AI • Android arm64 • Nhẹ 33 MB</div>
-      <img class="hero-logo" src="logo.png" alt="AMETHYST Crystal Logo" />
-      <h1>Siêu Trợ Lý AI Cá Nhân<br />Ngay Trên Điện Thoại</h1>
+    <section class="hero reveal visible">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>AMETHYST AI &bull; ANDROID 7+ &bull; 33 MB</span>
+      </div>
+
+      <div class="orbital-stage">
+        <div class="orbit-ring r1"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="logo-pedestal" id="heroPedestal">
+          <div class="logo-inner">
+            <img class="hero-logo" src="logo.png" alt="AMETHYST Crystal Logo" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-eyebrow">Private Flagship Intelligence</div>
+      <h1>
+        BEST ANTIGRAVITY AGENT<br />
+        <span class="headline-accent">ON MOBILE⚡</span>
+      </h1>
+
       <p class="subtitle">
-        23+ siêu model mới nhất (Gemini Neon, Carbon, Helium, Claude Opus 5.5), 5 chế độ trợ lý 1 chạm, thư viện 16 prompt mẫu &amp; tích hợp đầy đủ Linux Terminal, Trình sửa Code trên Android.
+        Hội tụ <strong>23+ siêu model mới nhất</strong> (Gemini Neon, Carbon, Helium, Claude Opus 5.5), <strong>5 chế độ trợ lý 1 chạm</strong>, thư viện 16+ prompt thực chiến cùng <strong>Linux Terminal &amp; Trình sửa Code</strong> nguyên bản trên Android.
       </p>
+
       <div class="cta-group">
-        <a class="btn-primary" href="https://github.com/youngztommy9725-tech/AMETHYST-AI/releases/latest/download/AMETHYST.apk">
+        <a class="magnetic-btn btn-primary" data-magnetic href="https://github.com/youngztommy9725-tech/AMETHYST-AI/releases/latest/download/AMETHYST.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           Tải AMETHYST.apk (Miễn phí)
         </a>
-        <a class="btn-secondary" href="https://t.me/kryptxyz" target="_blank">
+        <a class="magnetic-btn btn-secondary" data-magnetic href="https://t.me/kryptxyz" target="_blank" rel="noopener">
           Tham gia Cộng đồng @kryptxyz
         </a>
       </div>
-      <div class="meta">Android 7.0+ (arm64) • Không quảng cáo • Tự cập nhật không mất dữ liệu</div>
+
+      <div class="meta-row">
+        <span><i class="meta-diamond">◆</i> Android 7.0+ (arm64)</span>
+        <span><i class="meta-diamond">◆</i> Không quảng cáo</span>
+        <span><i class="meta-diamond">◆</i> Tự cập nhật không mất dữ liệu</span>
+      </div>
     </section>
 
-    <h2 class="section-title">Tính Năng Nổi Bật</h2>
-    <div class="grid">
-      <div class="card">
-        <div class="tag">23+ SIÊU MODEL</div>
-        <h3>Gemini Neon &amp; Claude Opus 5.5</h3>
-        <p>Đăng nhập trực tiếp tài khoản Google Antigravity chính chủ, theo dõi hạn mức 5h / 7d theo thời gian thực.</p>
-      </div>
-      <div class="card">
-        <div class="tag">5 CHẾ ĐỘ 1 CHẠM</div>
-        <h3>Đổi Chế Độ Ngay Khi Đang Chat</h3>
-        <p>Trợ lý cá nhân, Dev / Coder Pro, Học tập, Content / Bán hàng &amp; Tự do — tự nạp ngầm vào mọi model.</p>
-      </div>
-      <div class="card">
-        <div class="tag">HỒ SƠ &amp; PROMPT MẪU</div>
-        <h3>Cá Nhân Hóa 100%</h3>
-        <p>Nhớ tên, cách xưng hô, phong cách trả lời của riêng bạn kèm thư viện 16+ prompt thực chiến chạm là chạy.</p>
-      </div>
-      <div class="card">
-        <div class="tag">TRẠM LÀM VIỆC BỎ TÚI</div>
-        <h3>Linux Terminal &amp; Code Editor</h3>
-        <p>Chạy lệnh Python, Node.js, Git, lướt web tự động hóa &amp; chỉnh sửa mã nguồn ngay bên trong app.</p>
+    <div class="metrics-ribbon reveal">
+      <div><div class="metric-val">23+</div><div class="metric-label">Siêu Model AI Đỉnh Cao</div></div>
+      <div><div class="metric-val">5 Chế Độ</div><div class="metric-label">Chuyển Đổi 1 Chạm</div></div>
+      <div><div class="metric-val">33 MB</div><div class="metric-label">Siêu Nhẹ &bull; Siêu Mượt</div></div>
+      <div><div class="metric-val">Linux + IDE</div><div class="metric-label">Trạm Làm Việc Bỏ Túi</div></div>
+    </div>
+
+    <div class="marquee-wrap reveal" aria-label="Danh sách siêu model nổi bật">
+      <div class="marquee-track">
+        <span class="m-chip gold"><i></i> Gemini Neon</span>
+        <span class="m-chip gold"><i></i> Gemini Carbon</span>
+        <span class="m-chip gold"><i></i> Gemini Helium</span>
+        <span class="m-chip gold"><i></i> Claude Opus 5.5</span>
+        <span class="m-chip">Trợ lý cá nhân</span>
+        <span class="m-chip">Dev / Coder Pro</span>
+        <span class="m-chip">Linux Terminal</span>
+        <span class="m-chip">Code Editor Pro</span>
+        <span class="m-chip">Hạn mức 5h / 7d Realtime</span>
+        <span class="m-chip">16+ Prompt Thực Chiến</span>
+        <span class="m-chip gold"><i></i> Gemini Neon</span>
+        <span class="m-chip gold"><i></i> Gemini Carbon</span>
+        <span class="m-chip gold"><i></i> Gemini Helium</span>
+        <span class="m-chip gold"><i></i> Claude Opus 5.5</span>
+        <span class="m-chip">Trợ lý cá nhân</span>
+        <span class="m-chip">Dev / Coder Pro</span>
+        <span class="m-chip">Linux Terminal</span>
+        <span class="m-chip">Code Editor Pro</span>
+        <span class="m-chip">Hạn mức 5h / 7d Realtime</span>
+        <span class="m-chip">16+ Prompt Thực Chiến</span>
       </div>
     </div>
 
-    <h2 class="section-title">Cài Đặt Trong 30 Giây</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div><strong>Tải file APK:</strong> Bấm nút <em>Tải AMETHYST.apk</em> phía trên (~33 MB) và cài đặt trực tiếp trên Android.</div>
+    <section id="preview">
+      <div class="section-head reveal">
+        <div class="section-kicker">Interactive Live Sandbox</div>
+        <h2 class="section-title">Chạm Thử Sức Mạnh Antigravity</h2>
+        <p class="section-sub">Tương tác trực tiếp trên mô phỏng flagship: chuyển model AI, chạy lệnh Linux Terminal hoặc thử từng chế độ trợ lý 1 chạm.</p>
+        <div class="ornament"></div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div><strong>Đăng nhập Google Antigravity:</strong> Mở app, hoàn tất 4 bước cài đặt nhanh và chọn tài khoản Google để kích hoạt 23+ model.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div><strong>Bật Hồ sơ AI &amp; Trải nghiệm:</strong> Bấm nút <em>Hồ sơ AI</em> để đặt tên/phong cách xưng hô và chọn chế độ trợ lý yêu thích.</div>
-      </div>
-    </div>
 
-    <footer>
-      <p>AMETHYST AI — Phát triển &amp; phân phối bởi <a href="https://t.me/kryptxyz" target="_blank">@kryptxyz</a> • Mã nguồn mở GPL-3.0 trên <a href="https://github.com/youngztommy9725-tech/AMETHYST-AI" target="_blank">GitHub</a></p>
+      <div class="showcase-grid">
+        <div class="phone-stage reveal">
+          <div class="phone-frame" id="phoneFrame">
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>18:01</span>
+                <div class="phone-notch"></div>
+                <span>5G &bull; 98%</span>
+              </div>
+              <div class="phone-header">
+                <div class="phone-app-id"><span class="mini-gem"></span>AMETHYST PRO</div>
+                <div class="quota-badge">ANTIGRAVITY LIVE</div>
+              </div>
+
+              <div class="phone-tabs">
+                <button class="p-tab active" data-tab="chat">AI CHAT</button>
+                <button class="p-tab" data-tab="term">TERMINAL</button>
+                <button class="p-tab" data-tab="quota">QUOTA 5H/7D</button>
+              </div>
+
+              <div class="phone-panel active" id="panel-chat">
+                <div class="chat-model-row">
+                  <button class="mini-model-btn active" data-model="neon">Gemini Neon</button>
+                  <button class="mini-model-btn" data-model="opus">Claude Opus 5.5</button>
+                  <button class="mini-model-btn" data-model="carbon">Gemini Carbon</button>
+                </div>
+                <div class="chat-bubble user">Viết nhanh hàm tối ưu tải dữ liệu bất đồng bộ bằng Python cho server của mình.</div>
+                <div class="chat-bubble ai">
+                  <div class="ai-meta"><span id="demoModelLabel">GEMINI NEON &bull; DEV PRO</span><span id="demoLatency">0.42s</span></div>
+                  <div id="demoAiText">Đã kích hoạt ngữ cảnh <strong>Dev / Coder Pro</strong>. Dùng <code>asyncio.gather</code> kèm semaphore để giữ RAM thấp và tránh rate-limit:</div>
+                  <div class="mini-code" id="demoCodeBlock"><span class="kw">async def</span> <span class="fn">fetch_batch</span>(urls, limit=8):
+  sem = asyncio.Semaphore(limit)
+  <span class="kw">async def</span> <span class="fn">get</span>(u):
+    <span class="kw">async with</span> sem: <span class="kw">return await</span> fetch(u)
+  <span class="kw">return await</span> asyncio.gather(*map(get, urls))</div>
+                </div>
+              </div>
+
+              <div class="phone-panel" id="panel-term">
+                <div class="term-box">
+                  <div class="term-output" id="termOutput"><span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~/workspace</span>$ amethyst status
+<span class="term-ok">✔ Antigravity Bridge: Connected</span>
+<span class="term-ok">✔ Models Loaded: 23 active engines</span>
+<span class="term-ok">✔ Linux Core: Python 3.12 • Node 22 • Git</span>
+<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~/workspace</span>$ _</div>
+                  <div class="term-actions">
+                    <button class="term-cmd-btn" data-cmd="neofetch">neofetch</button>
+                    <button class="term-cmd-btn" data-cmd="python">python3 ai.py</button>
+                    <button class="term-cmd-btn" data-cmd="git">git status</button>
+                    <button class="term-cmd-btn" data-cmd="clear">clear</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="phone-panel" id="panel-quota">
+                <div class="quota-card">
+                  <div class="quota-row-top"><strong>Gemini Neon / Carbon</strong><span style="color:var(--gold-pure); font-family:var(--font-mono)">94% / 5h</span></div>
+                  <div class="quota-bar"><div class="quota-fill" style="width:94%"></div></div>
+                </div>
+                <div class="quota-card">
+                  <div class="quota-row-top"><strong>Claude Opus 5.5</strong><span style="color:var(--gold-pure); font-family:var(--font-mono)">88% / 5h</span></div>
+                  <div class="quota-bar"><div class="quota-fill" style="width:88%"></div></div>
+                </div>
+                <div class="quota-card">
+                  <div class="quota-row-top"><strong>Gemini Helium Ultra</strong><span style="color:var(--gold-pure); font-family:var(--font-mono)">99% / 7d</span></div>
+                  <div class="quota-bar"><div class="quota-fill" style="width:99%"></div></div>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-muted); text-align:center; margin-top:auto;">
+                  Đồng bộ trực tiếp tài khoản Google Antigravity chính chủ theo thời gian thực.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modes-showcase reveal">
+          <div class="section-kicker" style="text-align:left; margin-bottom:2px;">One-Tap Persona Engine</div>
+          <h3 style="font-family:var(--font-serif); font-size:30px; line-height:1.2;">5 Chế Độ Trợ Lý Tự Nạp Ngầm Vào Mọi Model</h3>
+          <p style="font-size:14.5px; color:var(--text-soft); font-weight:300;">
+            Chạm chọn từng chế độ bên dưới để xem AMETHYST tự động biến đổi tư duy, giọng điệu và prompt hệ thống ngay trong lúc đang chat:
+          </p>
+
+          <div class="mode-pills-bar" id="modePills">
+            <button class="mode-selector-btn active" data-mode="dev">Dev / Coder Pro</button>
+            <button class="mode-selector-btn" data-mode="assistant">Trợ lý cá nhân</button>
+            <button class="mode-selector-btn" data-mode="study">Học tập</button>
+            <button class="mode-selector-btn" data-mode="content">Content / Bán hàng</button>
+            <button class="mode-selector-btn" data-mode="free">Tự do</button>
+          </div>
+
+          <div class="mode-detail-card">
+            <div class="mode-detail-kicker" id="modeKicker">MODE 01 // ARCHITECT &amp; DEBUGGER</div>
+            <div class="mode-detail-title" id="modeTitle">Dev / Coder Pro</div>
+            <p class="mode-detail-desc" id="modeDesc">
+              Tối ưu riêng cho lập trình viên mobile &amp; full-stack: xuất mã sạch chuẩn production, phân tích lỗi tầng sâu, và kết nối liền mạch với Linux Terminal &amp; Code Editor ngay trong app.
+            </p>
+            <div class="mode-prompt-box" id="modePrompt">
+              &gt; SYSTEM INJECTION: "Ưu tiên code chạy được ngay, giải thích kiến trúc ngắn gọn, tự động phát hiện edge-case và gợi ý lệnh terminal tối ưu."
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head reveal">
+        <div class="section-kicker">Signature Capabilities</div>
+        <h2 class="section-title">Tinh Hoa Tính Năng Nổi Bật</h2>
+        <div class="ornament"></div>
+      </div>
+
+      <div class="bento-grid">
+        <article class="holo-card reveal" data-tilt>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+            </div>
+            <span class="tag">23+ SIÊU MODEL</span>
+          </div>
+          <h3>Gemini Neon &amp; Claude Opus 5.5</h3>
+          <p>Đăng nhập trực tiếp tài khoản Google Antigravity chính chủ, chuyển đổi tức thì giữa hơn 23 model hàng đầu và theo dõi hạn mức 5h / 7d theo thời gian thực ngay trong giao diện tinh gọn.</p>
+          <div class="card-bullets"><span>Gemini Neon</span><span>Carbon &amp; Helium</span><span>Claude Opus 5.5</span><span>Quota Realtime</span></div>
+        </article>
+
+        <article class="holo-card reveal" data-tilt>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <span class="tag">5 CHẾ ĐỘ 1 CHẠM</span>
+          </div>
+          <h3>Đổi Chế Độ Ngay Khi Đang Chat</h3>
+          <p>Trợ lý cá nhân, Dev / Coder Pro, Học tập, Content / Bán hàng &amp; Tự do — tự động nạp ngữ cảnh chuyên sâu vào mọi model chỉ với một cú chạm mà không cần nhập lại prompt dài dòng.</p>
+          <div class="card-bullets"><span>Zero Context Loss</span><span>Auto System Prompt</span><span>1-Tap Switch</span></div>
+        </article>
+
+        <article class="holo-card reveal" data-tilt>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <span class="tag">HỒ SƠ &amp; PROMPT MẪU</span>
+          </div>
+          <h3>Cá Nhân Hóa 100%</h3>
+          <p>Ghi nhớ tên, cách xưng hô và phong cách phản hồi mang dấu ấn riêng của bạn, kết hợp thư viện 16+ prompt thực chiến tinh tuyển — chạm nhẹ là vận hành công việc tức thì.</p>
+          <div class="card-bullets"><span>Custom Persona</span><span>16+ Prompt Vault</span><span>Smart Memory</span></div>
+        </article>
+
+        <article class="holo-card reveal" data-tilt>
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            </div>
+            <span class="tag">TRẠM LÀM VIỆC BỎ TÚI</span>
+          </div>
+          <h3>Linux Terminal &amp; Code Editor</h3>
+          <p>Thực thi lệnh Python, Node.js, Git, lướt web tự động hóa và chỉnh sửa mã nguồn mượt mà ngay bên trong ứng dụng — biến chiếc điện thoại Android thành cỗ máy dev di động thực thụ.</p>
+          <div class="card-bullets"><span>Python &amp; Node.js</span><span>Git Ready</span><span>Built-in IDE</span><span>Web Automation</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head reveal">
+        <div class="section-kicker">Effortless Onboarding</div>
+        <h2 class="section-title">Cài Đặt Trong 30 Giây</h2>
+        <div class="ornament"></div>
+      </div>
+
+      <div class="steps-wrap reveal" id="installWrap">
+        <div class="timeline-rail">
+          <div class="timeline-beam-bg"></div>
+          <div class="timeline-beam-fill" id="timelineBeam"></div>
+
+          <div class="step">
+            <div class="step-num">I</div>
+            <div class="step-body">
+              <h4>Tải file APK chính chủ</h4>
+              <p>Bấm nút <em>Tải AMETHYST.apk</em> phía trên (~33 MB) từ GitHub Releases chính thức và cài đặt trực tiếp trên thiết bị Android 7.0+ (arm64).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">II</div>
+            <div class="step-body">
+              <h4>Đăng nhập Google Antigravity</h4>
+              <p>Mở ứng dụng, hoàn tất 4 bước khởi tạo nhanh và chọn tài khoản Google để kích hoạt trọn bộ <em>23+ siêu model</em> kèm theo dõi hạn mức trực tiếp.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">III</div>
+            <div class="step-body">
+              <h4>Bật Hồ sơ AI &amp; Trải nghiệm</h4>
+              <p>Chạm vào <em>Hồ sơ AI</em> để thiết lập tên, phong cách xưng hô riêng biệt, chọn chế độ trợ lý yêu thích và mở khóa Linux Terminal ngay trong tầm tay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head reveal">
+        <div class="section-kicker">Concierge &amp; Specs</div>
+        <h2 class="section-title">Câu Hỏi Thường Gặp</h2>
+        <div class="ornament"></div>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" type="button"><span>AMETHYST AI có thực sự miễn phí và không quảng cáo?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a" style="max-height: 220px;"><div class="faq-a-inner">Hoàn toàn miễn phí, không chèn quảng cáo và phát hành mã nguồn mở theo giấy phép GPL-3.0 trên GitHub. Bạn chỉ cần đăng nhập tài khoản Google Antigravity của chính mình để sử dụng 23+ model.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span>Khi cập nhật phiên bản mới có bị mất lịch sử chat và cấu hình không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Không. AMETHYST AI hỗ trợ tự cập nhật mượt mà trực tiếp đè lên bản cũ mà vẫn giữ nguyên 100% Hồ sơ AI, prompt mẫu, phiên đăng nhập và toàn bộ không gian làm việc Linux Terminal của bạn.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button"><span>Thiết bị Android cấu hình tầm trung chạy có mượt không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Rất mượt. Gói cài đặt chỉ nhẹ khoảng 33 MB, tối ưu riêng cho kiến trúc arm64 từ Android 7.0 trở lên, tiêu thụ RAM thấp kể cả khi mở song song Chat AI và trình sửa Code.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="vault-cta reveal">
+      <div class="section-kicker" style="margin-bottom:10px;">Ready For Liftoff</div>
+      <h2>Sở Hữu Trợ Lý Antigravity Ngay Hôm Nay</h2>
+      <p>Gọn nhẹ trong túi áo, uy lực như một trạm làm việc flagship. Tải ngay AMETHYST AI Pro Edition và gia nhập cộng đồng công nghệ @kryptxyz.</p>
+      <div class="cta-group" style="margin-bottom:0;">
+        <a class="magnetic-btn btn-primary" data-magnetic href="https://github.com/youngztommy9725-tech/AMETHYST-AI/releases/latest/download/AMETHYST.apk">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Tải AMETHYST.apk Ngay
+        </a>
+        <a class="magnetic-btn btn-secondary" data-magnetic href="https://github.com/youngztommy9725-tech/AMETHYST-AI" target="_blank" rel="noopener">
+          Xem Mã Nguồn GitHub
+        </a>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <div class="footer-brand">AMETHYST AI &bull; ANTIGRAVITY MOBILE AGENT</div>
+      <p>
+        Phát triển &amp; phân phối bởi <a href="https://t.me/kryptxyz" target="_blank" rel="noopener">@kryptxyz</a>
+        &nbsp;&bull;&nbsp;
+        Mã nguồn mở GPL-3.0 trên <a href="https://github.com/youngztommy9725-tech/AMETHYST-AI" target="_blank" rel="noopener">GitHub</a>
+      </p>
     </footer>
   </div>
+
+  <div class="vfx-hud" role="toolbar" aria-label="Điều khiển hiệu ứng VFX">
+    <button class="hud-btn surge" id="btnSurge" type="button">⚡ ZERO-G SURGE</button>
+    <button class="hud-btn" id="btnQuality" type="button">VFX: ECO</button>
+    <button class="hud-btn" id="btnAudio" type="button">SFX: OFF</button>
+  </div>
+
+  <script>
+    (() => {
+      const preloader = document.getElementById('preloader');
+      const hideLoader = () => preloader.classList.add('done');
+      window.addEventListener('load', () => setTimeout(hideLoader, 320));
+      setTimeout(hideLoader, 900);
+
+      /* Audio Synth */
+      let sfxEnabled = false, audioCtx = null;
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+      function playChime(freq = null, duration = 0.22, vol = 0.04) {
+        if (!sfxEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          const f = freq || scale[(Math.random() * scale.length) | 0];
+          osc.frequency.setValueAtTime(f, now);
+          osc.frequency.exponentialRampToValueAtTime(f * 1.16, now + duration);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+
+      const btnAudio = document.getElementById('btnAudio');
+      btnAudio.addEventListener('click', () => {
+        sfxEnabled = !sfxEnabled;
+        btnAudio.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        btnAudio.classList.toggle('active', sfxEnabled);
+        if (sfxEnabled) playChime(880, 0.3, 0.05);
+      });
+
+      /* ===================================================================
+         OPTIMIZED 3D CRYSTAL + PARTICLE ENGINE (30FPS MOBILE / 60FPS DESKTOP)
+      =================================================================== */
+      const canvas = document.getElementById('vfx-canvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+      let W = 0, H = 0, DPR = 1;
+      let ultraMode = isFinePointer && window.innerWidth > 900;
+      let surgeEnergy = 0;
+      const mouse = { x: -9999, y: -9999, active: false };
+      let particles = [], crystals = [], shockwaves = [], sparks = [];
+
+      const BASE_VERTS = [[0, 1.5, 0], [0.85, 0, 0.85], [-0.85, 0, 0.85], [-0.85, 0, -0.85], [0.85, 0, -0.85], [0, -1.5, 0]];
+      const FACES = [[0,1,2],[0,2,3],[0,3,4],[0,4,1],[5,2,1],[5,3,2],[5,4,3],[5,1,4]];
+
+      function resizeCanvas() {
+        DPR = Math.min(window.devicePixelRatio || 1, ultraMode ? 1.5 : 1);
+        W = window.innerWidth; H = window.innerHeight;
+        canvas.width = (W * DPR) | 0; canvas.height = (H * DPR) | 0;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        const pCount = ultraMode ? 52 : 24;
+        const cCount = ultraMode ? 7 : 3;
+        particles = Array.from({ length: pCount }, () => {
+          const g = Math.random() < 0.35;
+          return {
+            x: Math.random() * W, y: Math.random() * H,
+            vx: (Math.random() - 0.5) * 0.28, vy: -(0.22 + Math.random() * 0.55),
+            r: g ? 1.2 + Math.random() * 1.4 : 1 + Math.random() * 1.6,
+            alpha: 0.3 + Math.random() * 0.55,
+            color: g ? '246, 228, 181' : '192, 132, 252'
+          };
+        });
+        crystals = Array.from({ length: cCount }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          size: 16 + Math.random() * 18,
+          rx: Math.random() * 6.28, ry: Math.random() * 6.28,
+          vrx: (Math.random() - 0.5) * 0.012, vry: 0.01 + Math.random() * 0.012,
+          vy: -(0.18 + Math.random() * 0.3),
+          gold: Math.random() < 0.35, alpha: 0.24 + Math.random() * 0.2
+        }));
+      }
+
+      function spawnShockwave(x, y, maxR = 180, gold = false) {
+        if (shockwaves.length > 6) shockwaves.shift();
+        shockwaves.push({ x, y, r: 10, maxR, alpha: 0.75, color: gold ? '246, 228, 181' : '192, 132, 252' });
+        const burst = ultraMode ? 12 : 6;
+        for (let i = 0; i < burst; i++) {
+          const ang = (6.283 * i) / burst + Math.random() * 0.3;
+          const spd = 1.6 + Math.random() * 3.2;
+          sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.5, r: 1.5, life: 1, color: i & 1 ? '192, 132, 252' : '246, 228, 181' });
+        }
+      }
+
+      function drawCrystal(c) {
+        const crx = Math.cos(c.rx), srx = Math.sin(c.rx), cry = Math.cos(c.ry), sry = Math.sin(c.ry);
+        const proj = new Array(6);
+        for (let i = 0; i < 6; i++) {
+          const v = BASE_VERTS[i];
+          const y1 = v[1] * crx - v[2] * srx, z1 = v[1] * srx + v[2] * crx;
+          const x2 = v[0] * cry + z1 * sry, z2 = -v[0] * sry + z1 * cry;
+          const sc = 240 / (240 + z2 * c.size + 130);
+          proj[i] = [c.x + x2 * c.size * sc, c.y + y1 * c.size * sc];
+        }
+        ctx.fillStyle = c.gold ? `rgba(217, 182, 113, ${(c.alpha * 0.22).toFixed(2)})` : `rgba(147, 51, 234, ${(c.alpha * 0.28).toFixed(2)})`;
+        ctx.strokeStyle = c.gold ? `rgba(255, 243, 209, ${(c.alpha * 0.72).toFixed(2)})` : `rgba(233, 213, 255, ${(c.alpha * 0.68).toFixed(2)})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const f = FACES[i], p0 = proj[f[0]], p1 = proj[f[1]], p2 = proj[f[2]];
+          ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.closePath();
+        }
+        ctx.fill(); ctx.stroke();
+      }
+
+      let lastFrame = 0;
+      const minFrameMs = () => (ultraMode ? 16 : 33); // 30fps on mobile = butter smooth + 0 lag
+
+      function animateVFX(ts) {
+        requestAnimationFrame(animateVFX);
+        if (document.hidden || ts - lastFrame < minFrameMs()) return;
+        lastFrame = ts;
+
+        ctx.clearRect(0, 0, W, H);
+        if (surgeEnergy > 0.01) surgeEnergy *= 0.94;
+        const boost = 1 + surgeEnergy * 6;
+
+        for (let i = 0; i < crystals.length; i++) {
+          const c = crystals[i];
+          c.rx += c.vrx * boost; c.ry += c.vry * boost; c.y += c.vy * boost;
+          if (c.y < -70) { c.y = H + 70; c.x = Math.random() * W; }
+          drawCrystal(c);
+        }
+
+        const linkDistSq = ultraMode ? 115 * 115 : 85 * 85;
+        ctx.lineWidth = 0.65;
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx; p.y += p.vy * boost;
+          if (p.y < -15) { p.y = H + 15; p.x = Math.random() * W; }
+          if (p.x < -15) p.x = W + 15; else if (p.x > W + 15) p.x = -15;
+
+          ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+
+          let links = 0;
+          for (let j = i + 1; j < particles.length && links < 3; j++) {
+            const q = particles[j], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+            if (d2 < linkDistSq) {
+              links++;
+              ctx.strokeStyle = `rgba(217, 182, 113, ${((1 - d2 / linkDistSq) * 0.14).toFixed(2)})`;
+              ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+            }
+          }
+        }
+
+        for (let i = shockwaves.length - 1; i >= 0; i--) {
+          const sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * 0.11 + 2.5; sw.alpha *= 0.91;
+          ctx.strokeStyle = `rgba(${sw.color}, ${sw.alpha.toFixed(2)})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.arc(sw.x, sw.y, sw.r, 0, 6.283); ctx.stroke();
+          if (sw.alpha < 0.03) shockwaves.splice(i, 1);
+        }
+
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy -= 0.03; s.vx *= 0.96; s.life -= 0.035;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(${s.color}, ${s.life.toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r * s.life, 0, 6.283); ctx.fill();
+        }
+      }
+
+      resizeCanvas();
+      let resizeTimer;
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(resizeCanvas, 180); });
+      requestAnimationFrame(animateVFX);
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.vfx-hud')) return;
+        spawnShockwave(e.clientX, e.clientY, 160, Math.random() > 0.5);
+        playChime(null, 0.2, 0.035);
+      });
+
+      /* HUD Controls */
+      const btnSurge = document.getElementById('btnSurge');
+      const btnQuality = document.getElementById('btnQuality');
+      btnQuality.textContent = ultraMode ? 'VFX: ULTRA' : 'VFX: ECO';
+
+      btnSurge.addEventListener('click', () => {
+        surgeEnergy = 1.25;
+        spawnShockwave(W * 0.5, H * 0.5, Math.min(W, H) * 0.55, true);
+        playChime(523.25, 0.35, 0.05);
+        setTimeout(() => playChime(783.99, 0.35, 0.045), 85);
+      });
+
+      btnQuality.addEventListener('click', () => {
+        ultraMode = !ultraMode;
+        btnQuality.textContent = ultraMode ? 'VFX: ULTRA' : 'VFX: ECO';
+        resizeCanvas();
+        playChime(659.25, 0.18, 0.035);
+      });
+
+      /* Desktop-Only Cursor + Magnetic + Card Tilt */
+      if (isFinePointer) {
+        const cursorDot = document.getElementById('cursorDot');
+        const cursorRing = document.getElementById('cursorRing');
+        let rx = -100, ry = -100;
+        window.addEventListener('pointermove', (e) => {
+          mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+          cursorDot.style.left = e.clientX + 'px'; cursorDot.style.top = e.clientY + 'px';
+        }, { passive: true });
+        const tickCursor = () => {
+          rx += (mouse.x - rx) * 0.18; ry += (mouse.y - ry) * 0.18;
+          cursorRing.style.left = rx + 'px'; cursorRing.style.top = ry + 'px';
+          requestAnimationFrame(tickCursor);
+        };
+        requestAnimationFrame(tickCursor);
+        document.querySelectorAll('a, button').forEach((el) => {
+          el.addEventListener('mouseenter', () => cursorRing.classList.add('active'));
+          el.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
+        });
+        document.querySelectorAll('[data-magnetic]').forEach((btn) => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            btn.style.transform = `translate3d(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.2}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+        });
+        document.querySelectorAll('[data-tilt]').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+            card.style.setProperty('--mx', `${x}px`); card.style.setProperty('--my', `${y}px`);
+            card.style.transform = `perspective(1000px) rotateX(${-((y / r.height) - 0.5) * 7}deg) rotateY(${((x / r.width) - 0.5) * 7}deg) translateY(-3px)`;
+          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+      }
+
+      /* Interactive Phone Mockup */
+      document.querySelectorAll('.p-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.p-tab').forEach((t) => t.classList.remove('active'));
+          document.querySelectorAll('.phone-panel').forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+          playChime(783.99, 0.18, 0.035);
+        });
+      });
+
+      const modelDemos = {
+        neon: { label: 'GEMINI NEON • DEV PRO', latency: '0.42s', text: 'Đã kích hoạt ngữ cảnh <strong>Dev / Coder Pro</strong>. Dùng <code>asyncio.gather</code> kèm semaphore để giữ RAM thấp và tránh rate-limit:', code: `<span class="kw">async def</span> <span class="fn">fetch_batch</span>(urls, limit=8):\n  sem = asyncio.Semaphore(limit)\n  <span class="kw">async def</span> <span class="fn">get</span>(u):\n    <span class="kw">async with</span> sem: <span class="kw">return await</span> fetch(u)\n  <span class="kw">return await</span> asyncio.gather(*map(get, urls))` },
+        opus: { label: 'CLAUDE OPUS 5.5 • ARCHITECT', latency: '0.68s', text: 'Bản nâng cấp có <strong>retry exponential backoff</strong> giúp chống sập kết nối mạng di động cực ổn định:', code: `<span class="kw">async def</span> <span class="fn">safe_get</span>(client, url, tries=3):\n  <span class="kw">for</span> i <span class="kw">in</span> range(tries):\n    <span class="kw">try</span>: <span class="kw">return await</span> client.get(url)\n    <span class="kw">except</span> Exception: <span class="kw">await</span> asyncio.sleep(2**i)` },
+        carbon: { label: 'GEMINI CARBON • ULTRA FAST', latency: '0.21s', text: 'Phản hồi siêu tốc chuẩn mobile — gom gọn trong 3 dòng với <code>aiohttp</code> để chạy thẳng trong Linux Terminal của AMETHYST:', code: `<span class="kw">async with</span> aiohttp.ClientSession() <span class="kw">as</span> s:\n  res = <span class="kw">await</span> asyncio.gather(*[s.get(u) <span class="kw">for</span> u <span class="kw">in</span> urls])\n  <span class="fn">print</span>(<span class="str">"Done:"</span>, len(res))` }
+      };
+      document.querySelectorAll('.mini-model-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mini-model-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const d = modelDemos[btn.dataset.model];
+          document.getElementById('demoModelLabel').textContent = d.label;
+          document.getElementById('demoLatency').textContent = d.latency;
+          document.getElementById('demoAiText').innerHTML = d.text;
+          document.getElementById('demoCodeBlock').innerHTML = d.code;
+          playChime(659.25, 0.18, 0.035);
+        });
+      });
+
+      const termOut = document.getElementById('termOutput');
+      const termCommands = {
+        neofetch: `<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~</span>$ neofetch\n   <span style="color:var(--gold-pure)">◆ AMETHYST OS LAYER</span>\n   Kernel: Android arm64 / Proot Linux\n   Engine: Antigravity Bridge vPro\n   Models: 23+ Online (Neon / Opus 5.5)\n   Footprint: 33 MB • Zero Ads`,
+        python: `<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~</span>$ python3 ai.py\n<span class="term-cyan">[INIT]</span> Booting local agent pipeline...\n<span class="term-ok">✔ Task completed in 0.34s (Exit 0)</span>`,
+        git: `<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~/app</span>$ git status\nOn branch <span class="term-ok">main</span>\nnothing to commit, working tree clean.`
+      };
+      document.querySelectorAll('.term-cmd-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.dataset.cmd;
+          playChime(587.33, 0.15, 0.03);
+          if (cmd === 'clear') { termOut.innerHTML = `<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~/workspace</span>$ _`; return; }
+          termOut.innerHTML += '\n\n' + termCommands[cmd] + `\n<span class="term-prompt">amethyst@android</span>:<span class="term-cyan">~/workspace</span>$ _`;
+          termOut.scrollTop = termOut.scrollHeight;
+        });
+      });
+
+      /* 5-Mode Switcher */
+      const modeData = {
+        dev: { kicker: 'MODE 01 // ARCHITECT & DEBUGGER', title: 'Dev / Coder Pro', desc: 'Tối ưu riêng cho lập trình viên mobile & full-stack: xuất mã sạch chuẩn production, phân tích lỗi tầng sâu, và kết nối liền mạch với Linux Terminal & Code Editor ngay trong app.', prompt: '> SYSTEM INJECTION: "Ưu tiên code chạy được ngay, giải thích kiến trúc ngắn gọn, tự động phát hiện edge-case và gợi ý lệnh terminal tối ưu."' },
+        assistant: { kicker: 'MODE 02 // PERSONAL CONCIERGE', title: 'Trợ lý cá nhân', desc: 'Ghi nhớ tên, xưng hô và nhịp sống của bạn. Lập kế hoạch ngày, tóm tắt tài liệu, soạn tin nhắn tinh tế và nhắc việc tự nhiên như một cộng sự thân cận.', prompt: '> SYSTEM INJECTION: "Xưng hô theo Hồ sơ AI đã lưu, trả lời súc tích, ấm áp, luôn đề xuất bước hành động tiếp theo thực tế nhất."' },
+        study: { kicker: 'MODE 03 // PRIVATE TUTOR', title: 'Học tập Chuyên Sâu', desc: 'Biến kiến thức khó thành lộ trình dễ hiểu: giải bài từng bước rõ ràng, tạo câu hỏi kiểm tra trí nhớ và gợi ý ví dụ trực quan cho Toán, Lý, Tin học, Ngoại ngữ.', prompt: '> SYSTEM INJECTION: "Giảng giải từ bản chất, chia nhỏ từng bước tư duy, chỉ ra bẫy thường gặp thay vì chỉ đưa đáp án."' },
+        content: { kicker: 'MODE 04 // GROWTH & COPYWRITING', title: 'Content / Bán hàng', desc: 'Sáng tạo kịch bản TikTok, bài đăng Facebook, mô tả sản phẩm và chiến dịch viral có cấu trúc hook cuốn hút — đánh trúng tâm lý khách hàng mục tiêu.', prompt: '> SYSTEM INJECTION: "Mở đầu bằng hook giữ chân trong 3 giây đầu, ngôn từ sắc bén, giàu hình ảnh và kết thúc bằng CTA chuyển đổi cao."' },
+        free: { kicker: 'MODE 05 // UNBOUNDED CREATIVITY', title: 'Tự do Không Giới Hạn', desc: 'Trả lại sự nguyên bản cho 23+ siêu model — lý tưởng để brainstorm ý tưởng mới, sáng tác cốt truyện, thiết kế thế giới hoặc thử nghiệm prompt độc bản của riêng bạn.', prompt: '> SYSTEM INJECTION: "Mở khóa tư duy sáng tạo đa chiều, thích ứng linh hoạt hoàn toàn theo phong cách yêu cầu của người dùng."' }
+      };
+      document.querySelectorAll('.mode-selector-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mode-selector-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const m = modeData[btn.dataset.mode];
+          document.getElementById('modeKicker').textContent = m.kicker;
+          document.getElementById('modeTitle').textContent = m.title;
+          document.getElementById('modeDesc').textContent = m.desc;
+          document.getElementById('modePrompt').textContent = m.prompt;
+          playChime(880, 0.2, 0.035);
+        });
+      });
+
+      /* FAQ Accordion */
+      document.querySelectorAll('.faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement, ans = item.querySelector('.faq-a'), isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach((el) => { el.classList.remove('open'); el.querySelector('.faq-a').style.maxHeight = null; });
+          if (!isOpen) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; playChime(659.25, 0.18, 0.03); }
+        });
+      });
+
+      /* rAF-Throttled Scroll Progress + Timeline Beam + Reveal */
+      const scrollBar = document.getElementById('scrollProgress');
+      const mainNav = document.getElementById('mainNav');
+      const installWrap = document.getElementById('installWrap');
+      const timelineBeam = document.getElementById('timelineBeam');
+      let scrollTicking = false;
+
+      window.addEventListener('scroll', () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+          const st = window.scrollY, docH = document.documentElement.scrollHeight - window.innerHeight;
+          scrollBar.style.transform = `scaleX(${docH > 0 ? Math.min(1, st / docH) : 0})`;
+          mainNav.classList.toggle('scrolled', st > 24);
+          if (installWrap && timelineBeam) {
+            const r = installWrap.getBoundingClientRect();
+            const prog = Math.max(0, Math.min(1, (window.innerHeight * 0.78 - r.top) / (r.height * 0.85)));
+            timelineBeam.style.height = (prog * 100) + '%';
+          }
+          scrollTicking = false;
+        });
+      }, { passive: true });
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+    })();
+  </script>
 </body>
 </html>

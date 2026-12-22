@@ -6,6 +6,9 @@ on:
       - main
       - master
       - standalone
+    paths-ignore:
+      - 'docs/**'
+      - 'vercel.json'
   workflow_dispatch:
 
 permissions:

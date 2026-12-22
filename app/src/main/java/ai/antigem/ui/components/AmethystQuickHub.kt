@@ -68,6 +68,11 @@ fun AmethystActiveChatBar(
     var showPromptDialog by remember { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
 
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val onVariant = MaterialTheme.colorScheme.onSurfaceVariant
+    val hairline = onSurface.copy(alpha = 0.10f)
+    val pillBg = onSurface.copy(alpha = 0.05f)
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -75,18 +80,12 @@ fun AmethystActiveChatBar(
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Live Mode Switcher Pill
+        // Quiet matte Mode Switcher Pill
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(999.dp))
-                .background(
-                    Brush.horizontalGradient(listOf(Color(0xAA2A164F), Color(0xAA1B1136)))
-                )
-                .border(
-                    width = 0.9.dp,
-                    brush = Brush.horizontalGradient(listOf(Color(0x99C084FC), Color(0x66F472B6))),
-                    shape = RoundedCornerShape(999.dp)
-                )
+                .background(pillBg)
+                .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
                 .clickable { showModeDialog = true }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -94,15 +93,15 @@ fun AmethystActiveChatBar(
             Icon(
                 imageVector = Icons.Outlined.AutoAwesome,
                 contentDescription = null,
-                tint = Color(0xFFD8B4FE),
-                modifier = Modifier.size(13.dp)
+                tint = onVariant,
+                modifier = Modifier.size(12.dp)
             )
             Spacer(Modifier.width(5.dp))
             Text(
                 text = profile.mode.label,
                 fontSize = 11.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color(0xFFF5F3FF),
+                fontWeight = FontWeight.Medium,
+                color = onSurface.copy(alpha = 0.9f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -110,21 +109,17 @@ fun AmethystActiveChatBar(
             Icon(
                 imageVector = Icons.Outlined.KeyboardArrowDown,
                 contentDescription = null,
-                tint = Color(0xFFC4B5FD),
+                tint = onVariant,
                 modifier = Modifier.size(14.dp)
             )
         }
 
-        // Prompt Library Pill
+        // Quiet matte Prompt Library Pill
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(999.dp))
-                .background(Color(0x9916112B))
-                .border(
-                    width = 0.9.dp,
-                    color = Color(0x5567E8F9),
-                    shape = RoundedCornerShape(999.dp)
-                )
+                .background(pillBg)
+                .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
                 .clickable { showPromptDialog = true }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -132,15 +127,15 @@ fun AmethystActiveChatBar(
             Icon(
                 imageVector = Icons.Outlined.Book,
                 contentDescription = null,
-                tint = Color(0xFF67E8F9),
-                modifier = Modifier.size(13.dp)
+                tint = onVariant,
+                modifier = Modifier.size(12.dp)
             )
             Spacer(Modifier.width(5.dp))
             Text(
                 text = "Prompt mẫu",
                 fontSize = 11.5.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = Color(0xFFE0F2FE)
+                fontWeight = FontWeight.Medium,
+                color = onSurface.copy(alpha = 0.9f)
             )
         }
     }

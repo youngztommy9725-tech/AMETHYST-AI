@@ -321,7 +321,7 @@ object ThemeTokens {
 /** The themes that come with the app. */
 object BuiltInThemes {
     const val LIGHT_DEFAULT = "antigem_light"
-    const val DARK_DEFAULT = "midnight_aurora"
+    const val DARK_DEFAULT = "nebula"
     /** The original AntiGem dark look (no longer the default; the id stays so a saved choice still finds it). */
     private const val ANTIGEM_DARK = "antigem_dark"
 
@@ -686,7 +686,7 @@ object BuiltInThemes {
     }
 
     private val fallbackLight by lazy { antigem(false) }
-    private val fallbackDark by lazy { discord() }
+    private val fallbackDark by lazy { all.first { it.id == DARK_DEFAULT } }
     fun default(dark: Boolean): AppTheme = if (dark) fallbackDark else fallbackLight
 
     /**

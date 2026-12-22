@@ -16,6 +16,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -105,12 +106,56 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
             .padding(horizontal = 16.dp).height(56.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            "AMETHYST", Modifier.weight(1f).semantics { heading() },
-            color = MaterialTheme.colorScheme.onSurface, fontSize = 20.sp,
-            fontWeight = FontWeight.SemiBold, letterSpacing = (-.3).sp,
-            maxLines = 1, overflow = TextOverflow.Ellipsis
-        )
+        Row(
+            modifier = Modifier.weight(1f).semantics { heading() },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AppIconImage(
+                contentDescription = "AMETHYST",
+                modifier = Modifier
+                    .size(28.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(
+                        width = 1.dp,
+                        brush = Brush.linearGradient(listOf(Color(0xFFC084FC), Color(0xFFF472B6))),
+                        shape = RoundedCornerShape(8.dp)
+                    )
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                "AMETHYST",
+                style = MaterialTheme.typography.titleLarge.copy(
+                    brush = Brush.horizontalGradient(listOf(Color(0xFFFFFFFF), Color(0xFFE9D5FF), Color(0xFFC084FC))),
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.8.sp
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.width(7.dp))
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(
+                        Brush.horizontalGradient(listOf(Color(0x55A855F7), Color(0x55EC4899)))
+                    )
+                    .border(
+                        width = 0.8.dp,
+                        color = Color(0x88C084FC),
+                        shape = RoundedCornerShape(6.dp)
+                    )
+                    .padding(horizontal = 6.dp, vertical = 2.dp)
+            ) {
+                Text(
+                    "PRO",
+                    color = Color(0xFFF3E8FF),
+                    fontSize = 9.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.7.sp
+                )
+            }
+        }
         NewChatButton(onNewChat, backdrop = null)
     }
 }

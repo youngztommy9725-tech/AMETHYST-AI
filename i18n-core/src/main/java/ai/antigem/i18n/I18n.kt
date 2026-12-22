@@ -22,10 +22,15 @@ object I18n {
     const val ONE = 1
     const val OTHER = 5
 
+    private fun brand(str: String): String =
+        if (str.contains("AntiGem") || str.contains("Antigem")) {
+            str.replace("AntiGem", "AMETHYST").replace("Antigem", "AMETHYST")
+        } else str
+
     @JvmStatic
     fun s(i: Int, en: String): String {
-        val t = table ?: return en
-        return t[i] as? String ?: en
+        val t = table ?: return brand(en)
+        return brand(t[i] as? String ?: en)
     }
 
     @JvmStatic
@@ -47,7 +52,7 @@ object I18n {
         val english = if (count == 1) one else other
         @Suppress("UNCHECKED_CAST")
         val forms = table?.get(i) as? Array<String?>
-        val text = if (forms == null) english else forms[pluralOf(count)] ?: forms[OTHER] ?: english
+        val text = brand(if (forms == null) english else forms[pluralOf(count)] ?: forms[OTHER] ?: english)
         val names = Array(pairs.size / 2 + 1) { if (it == 0) "count" else pairs[it * 2 - 2] as String }
         val values = Array(pairs.size / 2 + 1) { if (it == 0) count else pairs[it * 2 - 1] }
         return fillAll(text, names, values)

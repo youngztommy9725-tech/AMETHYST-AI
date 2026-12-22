@@ -270,6 +270,7 @@ fun AmethystProfileDialogPublic(
     onSave: (AmethystAssistant.Profile) -> Unit
 ) {
     var enabled by remember { mutableStateOf(initial.enabled) }
+    var quotaSaver by remember { mutableStateOf(initial.quotaSaver) }
     var userName by remember { mutableStateOf(initial.userName) }
     var pronouns by remember { mutableStateOf(initial.pronouns) }
     var tone by remember { mutableStateOf(initial.tone) }
@@ -314,6 +315,22 @@ fun AmethystProfileDialogPublic(
                         )
                     }
                     Switch(checked = enabled, onCheckedChange = { enabled = it })
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Tiết kiệm Quota (Eco Mode)", fontWeight = FontWeight.Medium, fontSize = 14.sp)
+                        Text(
+                            "Giảm token thừa cho Antigravity, Claude Code & Codex",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(checked = quotaSaver, onCheckedChange = { quotaSaver = it })
                 }
 
                 OutlinedTextField(
@@ -373,6 +390,7 @@ fun AmethystProfileDialogPublic(
                 onSave(
                     initial.copy(
                         enabled = enabled,
+                        quotaSaver = quotaSaver,
                         userName = userName,
                         pronouns = pronouns,
                         tone = tone,

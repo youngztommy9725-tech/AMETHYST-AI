@@ -5,6 +5,9 @@ import ai.antigem.i18n.L
 /** Every pet. [id] is what Settings saves; [emoji] follows its name in "I'm …!", [treatEmoji] is on the menu's Treat chip. */
 enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, val specialEmoji: String) {
     GEMMY("gemmy", "💜", "⭐", "✨"),
+    AMETHYST("amethyst", "💎", "🔮", "💎"),
+    SHADOW("shadow", "🐺", "🍖", "⚡"),
+    NOVA("nova", "🦉", "🌟", "✨"),
     KITSU("kitsu", "🦊", "🍣", "🔥"),
     FROST("frost", "🐻‍❄️", "🐟", "🪓"),
     BEEP("beep", "🤖", "🔋", "📡"),
@@ -17,6 +20,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
 
     val displayName: String get() = when (this) {
         GEMMY -> L.pets.gemmy.name
+        AMETHYST -> "Amethyst"
+        SHADOW -> "Kuro"
+        NOVA -> "Nova"
         KITSU -> L.pets.kitsu.name
         FROST -> L.pets.frost.name
         BEEP -> L.pets.beep.name
@@ -30,6 +36,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
     /** A few words under the name in the pet grid. */
     val tag: String get() = when (this) {
         GEMMY -> L.pets.gemmy.tag
+        AMETHYST -> "Tinh linh pha lê tím"
+        SHADOW -> "Sói đêm bóng tối"
+        NOVA -> "Cú sao tinh tú"
         KITSU -> L.pets.kitsu.tag
         FROST -> L.pets.frost.tag
         BEEP -> L.pets.beep.tag
@@ -43,6 +52,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
     /** What it is and does (the pet's own settings page). */
     val about: String get() = when (this) {
         GEMMY -> L.pets.gemmy.about
+        AMETHYST -> "Mascot độc quyền của AMETHYST AI — tinh linh pha lê lơ lửng phát sáng cùng mảnh tinh thể xoay quanh."
+        SHADOW -> "Chú sói đêm cá tính đeo khăn tím, luôn canh code và nhảy bật mỗi khi bạn hoàn thành tác vụ."
+        NOVA -> "Chú cú sao thông thái mang ấn tinh tú trên trán, vỗ cánh rải bụi sao vàng mỗi khi AI nấu xong."
         KITSU -> L.pets.kitsu.about
         FROST -> L.pets.frost.about
         BEEP -> L.pets.beep.about
@@ -56,6 +68,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
     /** The color sets (palette index = position); each pet's art has the same count. */
     val lookNames: List<String> get() = when (this) {
         GEMMY -> listOf(L.pets.looks.classic, L.pets.looks.mint, L.pets.looks.sunset, L.pets.looks.midnight)
+        AMETHYST -> listOf("Royal Amethyst", "Rose Quartz", "Cyber Cyan", "Obsidian Gold")
+        SHADOW -> listOf("Obsidian", "Amethyst Night", "Arctic Silver", "Crimson Moon")
+        NOVA -> listOf("Celestial Gold", "Nebula Violet", "Frost Owl", "Sakura")
         KITSU -> listOf(L.pets.looks.amber, L.pets.looks.snow, L.pets.looks.spirit, L.pets.looks.shadow)
         FROST -> listOf(L.pets.looks.polar, L.pets.looks.arctic, L.pets.looks.honey, L.pets.looks.cocoa)
         BEEP -> listOf(L.pets.looks.silver, L.pets.looks.retro, L.pets.looks.rose, L.pets.looks.gold)
@@ -88,6 +103,9 @@ enum class PetKind(val id: String, val emoji: String, val treatEmoji: String, va
     /** The signature move's name on the long-press menu and in Settings. */
     fun specialLabel(look: PetLook): String = when (this) {
         GEMMY -> L.pets.gemmy.special
+        AMETHYST -> "Bùng nổ pha lê"
+        SHADOW -> "Lướt bóng đêm"
+        NOVA -> "Vỗ cánh tinh tú"
         KITSU -> L.pets.kitsu.special
         FROST -> if (look.option(this) == 0) L.pets.frost.special else L.pets.frost.specialNoAxe
         BEEP -> L.pets.beep.special
@@ -125,6 +143,9 @@ fun createPetArt(kind: PetKind, look: PetLook, d: Float): PetArt {
     val o = look.option(kind)
     return when (kind) {
         PetKind.GEMMY -> GemmyArt(d, p)
+        PetKind.AMETHYST -> AmethystArt(d, p)
+        PetKind.SHADOW -> ShadowArt(d, p)
+        PetKind.NOVA -> NovaArt(d, p)
         PetKind.KITSU -> KitsuArt(d, p, tails = intArrayOf(1, 3, 5, 7, 9)[o.coerceIn(0, 4)])
         PetKind.FROST -> FrostArt(d, p, axe = o == 0)
         PetKind.BEEP -> BeepArt(d, p)
@@ -152,6 +173,9 @@ class PetLines(
 
     fun hello(): String = c("hello") ?: when (kind) {
         PetKind.GEMMY -> listOf("Hi! 👋", L.components.floatingMascot.heyThere, L.components.floatingMascot.helloFriend).random()
+        PetKind.AMETHYST -> listOf("Chào chủ nhân! 💎", "Amethyst sẵn sàng!", "Cùng làm việc thôi ✨").random()
+        PetKind.SHADOW -> listOf("Kuro có mặt! 🐺", "Gâu! Cần fix bug gì nào?", "Sẵn sàng canh code ⚡").random()
+        PetKind.NOVA -> listOf("Hoo-hoo! 🦉", "Nova sẵn sàng hỗ trợ 🌟", "Hôm nay làm gì nào?").random()
         PetKind.KITSU -> listOf("Hi! 👋", L.pets.kitsu.hello).random()
         PetKind.FROST -> listOf("Hi! 👋", L.pets.frost.hello).random()
         PetKind.BEEP -> listOf("Hi! 👋", L.pets.beep.hello).random()
@@ -169,6 +193,9 @@ class PetLines(
                 L.components.floatingMascot.letsBuildSomethingCool, L.components.floatingMascot.bugsWhere,
                 L.components.floatingMascot.youreDoingGreat, L.components.floatingMascot.coffeeBreak
             )
+            PetKind.AMETHYST -> listOf("Lấp lánh quá nè 💎", "Đang tiết kiệm quota cho bạn đó!", "Chọc nữa là phát sáng đó nha ✨", "Ngầu chưa bro 😎", "Hihi nhột quá!")
+            PetKind.SHADOW -> listOf("Gâu! Đừng kéo tai tui 🐺", "Code sạch bóng không 1 bug!", "Xoa đầu tiếp đi nè 💜", "Đang bật chế độ tập trung ⚡", "Hứ, ngầu lòi chưa?")
+            PetKind.NOVA -> listOf("Hoo-hoo~ nhột cánh! 🦉", "Bụi sao may mắn nè 🌟", "Nghỉ mắt chút nha bạn!", "Ý tưởng đỉnh cao đang tới ✨", "Thích được xoa đầu quá!")
             PetKind.KITSU -> listOf(L.pets.kitsu.tap1, L.pets.kitsu.tap2, L.pets.kitsu.tap3, L.pets.kitsu.tap4, L.pets.kitsu.tap5)
             PetKind.FROST -> listOf(L.pets.frost.tap1, L.pets.frost.tap2, L.pets.frost.tap3, L.pets.frost.tap4, L.pets.frost.tap5)
             PetKind.BEEP -> listOf(L.pets.beep.tap1, L.pets.beep.tap2, L.pets.beep.tap3, L.pets.beep.tap4, L.pets.beep.tap5)
@@ -182,6 +209,9 @@ class PetLines(
 
     fun special(): String = c("special") ?: when (kind) {
         PetKind.GEMMY -> L.pets.gemmy.specialLine
+        PetKind.AMETHYST -> "Bùng nổ pha lê! 💎✨"
+        PetKind.SHADOW -> "Lướt bóng đêm! ⚡🐺"
+        PetKind.NOVA -> "Mưa sao tinh tú! 🌟🦉"
         PetKind.KITSU -> L.pets.kitsu.specialLine
         PetKind.FROST -> if (axe) L.pets.frost.specialLine else L.pets.frost.specialLineNoAxe
         PetKind.BEEP -> L.pets.beep.specialLine
@@ -203,6 +233,9 @@ class PetLines(
         L.pets.common.yum,
         when (kind) {
             PetKind.GEMMY -> L.pets.gemmy.eat
+            PetKind.AMETHYST -> "Năng lượng pha lê đầy bình! 💎"
+            PetKind.SHADOW -> "Ngon tuyệt cú mèo! 🍖"
+            PetKind.NOVA -> "Sao giòn rụm luôn! 🌟"
             PetKind.KITSU -> L.pets.kitsu.eat
             PetKind.FROST -> L.pets.frost.eat
             PetKind.BEEP -> L.pets.beep.eat
@@ -218,6 +251,9 @@ class PetLines(
         L.components.floatingMascot.onIt, "Thinking… 🤔", L.components.floatingMascot.agentIsCooking,
         when (kind) {
             PetKind.GEMMY -> L.components.floatingMascot.onIt
+            PetKind.AMETHYST -> "Đang xử lý tốc độ ánh sáng 💎"
+            PetKind.SHADOW -> "Đang săn bug cho bạn 🐺"
+            PetKind.NOVA -> "Đang phân tích cực sâu 🦉"
             PetKind.KITSU -> L.pets.kitsu.work
             PetKind.FROST -> L.pets.frost.work
             PetKind.BEEP -> L.pets.beep.work

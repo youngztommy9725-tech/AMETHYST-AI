@@ -375,8 +375,9 @@ internal fun DrawScope.drawFace(s: PetSim, a: PetArt, mood: Mood) {
     val eyeDX = f.eyeDX * r
 
     val blush = when (mood) {
-        Mood.HAPPY, Mood.LOVE -> 0.75f
-        Mood.ANGRY -> 0f
+        Mood.HAPPY, Mood.LOVE, Mood.EXCITED -> 0.75f
+        Mood.SHY -> 1.0f
+        Mood.ANGRY, Mood.SAD -> 0f
         else -> 0.45f
     }
     if (blush > 0f) {
@@ -404,6 +405,36 @@ internal fun DrawScope.drawFace(s: PetSim, a: PetArt, mood: Mood) {
                     drawPath(a.heart, a.heartColor)
                     drawPath(a.heart, f.ink, style = a.unitOutline)
                 }
+            }
+            Mood.EXCITED -> {
+                val ss = max(f.eyeW, 0.17f) * 0.95f * r * (1f + 0.14f * sin(t * 12f))
+                unit(ex, eyeY, ss) {
+                    drawPath(a.star, a.starColor)
+                    drawPath(a.star, f.ink, style = a.unitOutline)
+                }
+            }
+            Mood.SHY -> {
+                val sz = arcW * 0.44f
+                if (side == 0) {
+                    drawLine(f.pupil, Offset(ex - sz, eyeY - sz * 0.7f), Offset(ex + sz * 0.6f, eyeY), strokeWidth = 2.4f * d, cap = StrokeCap.Round)
+                    drawLine(f.pupil, Offset(ex + sz * 0.6f, eyeY), Offset(ex - sz, eyeY + sz * 0.7f), strokeWidth = 2.4f * d, cap = StrokeCap.Round)
+                } else {
+                    drawLine(f.pupil, Offset(ex + sz, eyeY - sz * 0.7f), Offset(ex - sz * 0.6f, eyeY), strokeWidth = 2.4f * d, cap = StrokeCap.Round)
+                    drawLine(f.pupil, Offset(ex - sz * 0.6f, eyeY), Offset(ex + sz, eyeY + sz * 0.7f), strokeWidth = 2.4f * d, cap = StrokeCap.Round)
+                }
+            }
+            Mood.PROUD -> {
+                drawArc(
+                    f.pupil, startAngle = 195f, sweepAngle = 150f, useCenter = false,
+                    topLeft = Offset(ex - arcW * 0.48f, eyeY - 0.04f * r), size = Size(arcW * 0.96f, arcW * 0.55f), style = a.featureStroke
+                )
+            }
+            Mood.SAD -> {
+                val er = max(f.eyeW, 0.16f) * r * 0.85f
+                drawCircle(f.pupil, radius = er, center = Offset(ex, eyeY + 0.02f * r))
+                drawCircle(Color.White, radius = er * 0.36f, center = Offset(ex - er * 0.3f, eyeY - er * 0.25f))
+                // Teardrop
+                drawOval(Color(0xFF67E8F9).copy(alpha = 0.85f), topLeft = Offset(ex + sgn * er * 0.2f - 0.06f * r, eyeY + er * 0.9f), size = Size(0.12f * r, 0.18f * r))
             }
             Mood.SLEEP -> drawArc(
                 f.pupil, startAngle = 0f, sweepAngle = 180f, useCenter = false,
@@ -481,13 +512,22 @@ internal fun DrawScope.drawFace(s: PetSim, a: PetArt, mood: Mood) {
             drawOval(f.pupil, topLeft = Offset(-w / 2f, my - h * 0.4f), size = Size(w, h))
             if (open > 0.4f) drawOval(f.tongue, topLeft = Offset(-w * 0.32f, my + h * 0.25f), size = Size(w * 0.64f, h * 0.3f))
         }
-        mood == Mood.HAPPY || mood == Mood.LOVE -> {
+        mood == Mood.HAPPY || mood == Mood.LOVE || mood == Mood.EXCITED -> {
             drawArc(
                 f.pupil, startAngle = 0f, sweepAngle = 180f, useCenter = true,
                 topLeft = Offset(-0.22f * r * ms, my - 0.2f * r * ms), size = Size(0.44f * r * ms, 0.4f * r * ms)
             )
             drawOval(f.tongue, topLeft = Offset(-0.1f * r * ms, my + 0.07f * r * ms), size = Size(0.2f * r * ms, 0.1f * r * ms))
         }
+        mood == Mood.PROUD -> drawArc(
+            f.pupil, startAngle = 10f, sweepAngle = 110f, useCenter = false,
+            topLeft = Offset(-0.12f * r * ms, my - 0.12f * r * ms), size = Size(0.36f * r * ms, 0.24f * r * ms), style = a.featureStroke
+        )
+        mood == Mood.SHY -> drawOval(f.pupil, topLeft = Offset(-0.05f * r * ms, my), size = Size(0.10f * r * ms, 0.08f * r * ms))
+        mood == Mood.SAD -> drawArc(
+            f.pupil, startAngle = 200f, sweepAngle = 140f, useCenter = false,
+            topLeft = Offset(-0.16f * r * ms, my + 0.02f * r), size = Size(0.32f * r * ms, 0.2f * r * ms), style = a.featureStroke
+        )
         mood == Mood.SURPRISED -> drawOval(f.pupil, topLeft = Offset(-0.08f * r * ms, my - 0.06f * r), size = Size(0.16f * r * ms, 0.2f * r * ms))
         mood == Mood.SLEEP -> {
             val h = (0.07f * r + 0.05f * r * (0.5f + 0.5f * sin(t * 1.3f))) * ms

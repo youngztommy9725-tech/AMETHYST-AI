@@ -38,7 +38,7 @@ internal const val P_FX = 3 // the pet's own effect (foxfire, snowflake, bubble.
 /** "Never" for times in seconds (still far from Float's limits when added to the clock). */
 const val NEVER_S = 1e8f
 
-enum class Mood { NORMAL, HAPPY, LOVE, SURPRISED, DIZZY, SLEEP, ANGRY, THINKING }
+enum class Mood { NORMAL, HAPPY, LOVE, SURPRISED, DIZZY, SLEEP, ANGRY, THINKING, EXCITED, SHY, PROUD, SAD }
 
 enum class Trick { NONE, WANDER, WAVE, HOP, SPIN, DANCE, LOOK_AROUND, YAWN, SPECIAL, EAT }
 
@@ -904,8 +904,8 @@ class PetSim(d0: Float) {
     fun onChatFailed(line: String) {
         if (!tuning.agentReact) return
         wakeForNews()
-        setMood(Mood.DIZZY, 2.2f)
-        tilt.vel += 260f
+        setMood(Mood.SAD, 2.6f)
+        tilt.vel += 180f
         art?.onCue(this, PetArt.CUE_FAILED)
         if (!menuOpen) say(line, 2.6f)
     }
@@ -952,21 +952,37 @@ class PetSim(d0: Float) {
         }
         // picture pets: a tap on the left / right half, three quick ones tickle (as in dsh-Go)
         art?.onCue(this, if (pokes == 3) PetArt.CUE_TICKLE else PetArt.CUE_TAP)
-        when (Random.nextInt(5)) {
+        when (Random.nextInt(8)) {
             0 -> {
                 setMood(Mood.HAPPY, 1.4f)
                 jump(260f)
                 burst(P_HEART, 3)
             }
-            1, 2 -> {
-                setMood(Mood.HAPPY, 1.6f)
-                jump(200f)
+            1 -> {
+                setMood(Mood.EXCITED, 1.6f)
+                jump(290f)
+                burst(P_SPARKLE, 6)
+                say(lines.tap())
+            }
+            2 -> {
+                setMood(Mood.SHY, 1.7f)
+                squash.vel += 4f
                 say(lines.tap())
             }
             3 -> {
+                setMood(Mood.PROUD, 1.6f)
+                jump(180f)
+                say(lines.tap())
+            }
+            4 -> {
                 setMood(Mood.SURPRISED, 0.8f)
                 squash.vel -= 6f
                 say("Boop! 👉", 1.4f)
+            }
+            5, 6 -> {
+                setMood(Mood.HAPPY, 1.6f)
+                jump(200f)
+                say(lines.tap())
             }
             else -> {
                 setMood(Mood.LOVE, 1.4f)

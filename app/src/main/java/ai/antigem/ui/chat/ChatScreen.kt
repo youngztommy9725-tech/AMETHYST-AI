@@ -1850,7 +1850,17 @@ fun ChatScreen(
             }
             if (!newChatEmpty && !isInFloatingWindow) {
                 ai.antigem.ui.components.AmethystActiveChatBar(
-                    onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) }
+                    onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) },
+                    onOptimizeInput = {
+                        val raw = inputState.text.toString()
+                        if (raw.isNotBlank()) {
+                            val opt = ai.antigem.data.context.AmethystAssistant.optimizePrompt(raw)
+                            inputState.setTextAndPlaceCursorAtEnd(opt)
+                            ai.antigem.MainActivity.showToast("Đã tối ưu prompt tiết kiệm quota")
+                        } else {
+                            ai.antigem.MainActivity.showToast("Nhập nội dung trước để tối ưu")
+                        }
+                    }
                 )
             }
         }

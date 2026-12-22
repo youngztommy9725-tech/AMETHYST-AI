@@ -61,7 +61,8 @@ object AmethystPromptTemplates {
  */
 @Composable
 fun AmethystActiveChatBar(
-    onInsertPrompt: (String) -> Unit
+    onInsertPrompt: (String) -> Unit,
+    onOptimizeInput: () -> Unit = {}
 ) {
     val profile by AmethystAssistant.profile.collectAsState()
     var showModeDialog by remember { mutableStateOf(false) }
@@ -133,6 +134,31 @@ fun AmethystActiveChatBar(
             Spacer(Modifier.width(5.dp))
             Text(
                 text = "Prompt mẫu",
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = onSurface.copy(alpha = 0.9f)
+            )
+        }
+
+        // Quiet matte 1-tap Quota Saver / Prompt Optimizer Pill
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(pillBg)
+                .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
+                .clickable { onOptimizeInput() }
+                .padding(horizontal = 11.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.Tune,
+                contentDescription = null,
+                tint = onVariant,
+                modifier = Modifier.size(12.dp)
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                text = "Tối ưu",
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 color = onSurface.copy(alpha = 0.9f)

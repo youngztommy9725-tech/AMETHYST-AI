@@ -98,12 +98,34 @@ object AmethystAssistant {
 
     data class Profile(
         val enabled: Boolean = true,
+        val quotaSaver: Boolean = true,
         val mode: Mode = Mode.PERSONAL,
         val userName: String = "",
         val pronouns: String = "Bạn / Mình",
         val tone: String = "Ngắn gọn, thẳng thắn",
         val bio: String = ""
     )
+
+    private val ANSI_REGEX = Regex("\\u001B\\[[;\\d]*[ -/]*[@-~]")
+    private val MULTI_BLANK_REGEX = Regex("\\n{3,}")
+
+    /**
+     * Zero-cost local prompt optimizer to save quota before sending to heavy models (AGY / Claude Code / Codex):
+     * strips ANSI escape codes, trims bloated pasted logs (>90 lines -> head 35 + tail 50), and collapses excess blanks.
+     */
+    fun optimizePrompt(raw: String): String {
+        var cleaned = ANSI_REGEX.replace(raw, "").replace("\r\n", "\n").trim()
+        if (cleaned.isEmpty()) return cleaned
+        val lines = cleaned.lines()
+        if (lines.size > 90) {
+            val head = lines.take(35).joinToString("\n")
+            val tail = lines.takeLast(50).joinToString("\n")
+            val trimmed = lines.size - 85
+            cleaned = "$head\n\n... [AMETHYST Quota Saver: trimmed $trimmed middle log lines] ...\n\n$tail"
+        }
+        cleaned = MULTI_BLANK_REGEX.replace(cleaned, "\n\n")
+        return cleaned
+    }
 
     private var sp: SharedPreferences? = null
     private val _profile = MutableStateFlow(Profile())
@@ -115,6 +137,7 @@ object AmethystAssistant {
         sp = p
         _profile.value = Profile(
             enabled = p.getBoolean("enabled", true),
+            quotaSaver = p.getBoolean("quota_saver", true),
             mode = Mode.fromId(p.getString("mode", Mode.PERSONAL.id)),
             userName = p.getString("user_name", "") ?: "",
             pronouns = p.getString("pronouns", "Bạn / Mình") ?: "Bạn / Mình",
@@ -128,6 +151,7 @@ object AmethystAssistant {
         _profile.value = next
         sp?.edit()
             ?.putBoolean("enabled", next.enabled)
+            ?.putBoolean("quota_saver", next.quotaSaver)
             ?.putString("mode", next.mode.id)
             ?.putString("user_name", next.userName.trim())
             ?.putString("pronouns", next.pronouns)
@@ -154,6 +178,9 @@ object AmethystAssistant {
             }
             if (p.bio.isNotBlank()) {
                 append("- Owner context & preferences: ${p.bio}\n")
+            }
+            if (p.quotaSaver) {
+                append("- Quota Saver (Eco Mode — applies to Antigravity, Claude Code & Codex): Be maximally token-efficient. Never repeat the user's question, skip filler/intros/recaps, output only changed code hunks/diffs unless a full file is requested, and batch independent tool calls in parallel.\n")
             }
         }.trimEnd()
     }

@@ -205,9 +205,6 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val app = application as AntiGemApplication
         if (!app.waitingForAlpha) prepareMain(savedInstanceState)
-        if (savedInstanceState == null) {
-            window.decorView.post { AmethystIntroOverlay.attach(this) }
-        }
 
         setContent {
             if (!mainReady) {

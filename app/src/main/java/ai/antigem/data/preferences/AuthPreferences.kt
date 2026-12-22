@@ -1747,7 +1747,7 @@ class AuthPreferences(private val context: Context) {
 
     /** The one-time AI security review (passed all 7 questions or explicitly accepted risk). */
     val hasCompletedSecurityReview: Flow<Boolean> = context.dataStore.data.map {
-        it[HAS_COMPLETED_SECURITY_REVIEW] ?: false
+        it[HAS_COMPLETED_SECURITY_REVIEW] ?: true
     }
 
     suspend fun setHasCompletedSecurityReview(completed: Boolean) {

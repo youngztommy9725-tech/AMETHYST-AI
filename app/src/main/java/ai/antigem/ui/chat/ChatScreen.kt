@@ -1779,7 +1779,8 @@ fun ChatScreen(
     val canChooseProject = newChatEmpty && currentConv?.isEmptyDraft(messages, handoff) != false && !isReadOnlyChat && !isLoadingConversation &&
         !isRunningOrStreaming && voiceCallItems.isEmpty() && (listedConversation == null || currentConv?.id == newChatDraftId)
     val header: @Composable () -> Unit = {
-        if (!inputExpanded) ChatHeaderBand { backdrop ->
+        if (!inputExpanded) Column(Modifier.fillMaxWidth()) {
+            ChatHeaderBand { backdrop ->
             val chat = currentConv
             val displayedChatTitle = listOfNotNull(listedConversation?.title, chat?.title)
                 .firstOrNull { it.isNotBlank() && it != "New Chat" && it != "Conversation" }
@@ -1846,6 +1847,12 @@ fun ChatScreen(
                 },
                 backdrop = backdrop
             )
+            }
+            if (!newChatEmpty && !isInFloatingWindow) {
+                ai.antigem.ui.components.AmethystActiveChatBar(
+                    onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) }
+                )
+            }
         }
     }
 

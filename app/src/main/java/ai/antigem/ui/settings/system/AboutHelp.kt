@@ -206,7 +206,7 @@ internal fun AppInformation() {
             Column {
                 SettingsGroupLabel(details.resourcesRepository)
                 SettingsRowGroup(listOf(
-                    link(details.discordCommunity, stringResource(R.string.discord_invite_url), Icons.Outlined.Forum),
+                    link("Telegram @kryptxyz", "https://t.me/kryptxyz", Icons.Outlined.Forum),
                     link(details.githubRepository, "https://github.com/youngztommy9725-tech/AMETHYST-AI", Icons.Outlined.Code),
                     link(details.releaseChangelogs, "https://github.com/youngztommy9725-tech/AMETHYST-AI/releases", Icons.Outlined.History)
                 ))

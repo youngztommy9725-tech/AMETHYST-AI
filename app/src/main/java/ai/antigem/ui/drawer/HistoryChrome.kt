@@ -175,6 +175,12 @@ internal fun HistoryShortcuts(onAccounts: (() -> Unit)?, pcButton: (@Composable 
             ShortcutDivider()
             pcButton()
         }
+        ShortcutDivider()
+        HistoryShortcut(MiuixIcons.Symbol.Contacts, "Cộng đồng @kryptxyz") {
+            runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://t.me/kryptxyz")))
+            }
+        }
     }
 }
 

@@ -58,6 +58,7 @@ fun AmethystAssistantDashboard(
 ) {
     val profile by AmethystAssistant.profile.collectAsState()
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showPromptLibrary by remember { mutableStateOf(false) }
 
     val infinite = rememberInfiniteTransition(label = "amethystAura")
     val auraPulse by infinite.animateFloat(
@@ -255,6 +256,25 @@ fun AmethystAssistantDashboard(
                     )
                 }
             }
+            Spacer(Modifier.width(6.dp))
+            Surface(
+                onClick = { showPromptLibrary = true },
+                shape = RoundedCornerShape(999.dp),
+                color = Color(0x5510203A),
+                border = BorderStroke(1.dp, Color(0x8867E8F9))
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Prompt mẫu",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFFE0F2FE)
+                    )
+                }
+            }
         }
 
         Spacer(Modifier.height(16.dp))
@@ -405,13 +425,23 @@ fun AmethystAssistantDashboard(
     }
 
     if (showProfileDialog) {
-        AmethystProfileDialog(
+        AmethystProfileDialogPublic(
             initial = profile,
             onDismiss = { showProfileDialog = false },
             onSave = { updated ->
                 AmethystAssistant.update { updated }
                 showProfileDialog = false
             }
+        )
+    }
+
+    if (showPromptLibrary) {
+        AmethystPromptLibraryDialog(
+            onSelectPrompt = { prompt ->
+                showPromptLibrary = false
+                onQuickPrompt(prompt)
+            },
+            onDismiss = { showPromptLibrary = false }
         )
     }
 }
@@ -425,7 +455,7 @@ private fun modeIconFor(mode: AmethystAssistant.Mode): ImageVector = when (mode)
 }
 
 @Composable
-private fun AmethystProfileDialog(
+fun AmethystProfileDialogPublic(
     initial: AmethystAssistant.Profile,
     onDismiss: () -> Unit,
     onSave: (AmethystAssistant.Profile) -> Unit

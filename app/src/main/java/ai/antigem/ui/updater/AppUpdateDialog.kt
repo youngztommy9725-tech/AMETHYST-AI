@@ -120,14 +120,14 @@ fun AppUpdateDialog(
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = L.updater.appUpdate.newUpdateAvailable,
+                            text = if (updateInfo.isCritical) "Outdated Client — Yêu cầu cập nhật" else L.updater.appUpdate.newUpdateAvailable,
                             color = onSurfaceColor,
-                            fontSize = 17.sp,
+                            fontSize = 16.5.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.semantics { heading() }
                         )
                         Text(
-                            text = if (updateInfo.isCritical) L.updater.appUpdate.criticalRelease else L.updater.appUpdate.releaseUpdate,
+                            text = if (updateInfo.isCritical) "Phiên bản đã cũ • Bấm cập nhật để tự cài đè" else L.updater.appUpdate.releaseUpdate,
                             color = if (updateInfo.isCritical) QuotaRed else primaryColor,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium
@@ -466,4 +466,68 @@ private fun formatSize(bytes: Long): String {
     if (bytes <= 0) return "0 MB"
     val mb = bytes.toDouble() / (1024.0 * 1024.0)
     return String.format(Locale.US, "%.1f MB", mb)
+}
+
+/**
+ * Tracks installed versionCode and shows a one-time "Update Successful!" dialog
+ * immediately after the user installs a newer AMETHYST APK over an older version.
+ */
+@Composable
+fun AmethystUpdateSuccessWatcher() {
+    val context = LocalContext.current
+    var showSuccess by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val prefs = context.getSharedPreferences("amethyst_version_tracker", android.content.Context.MODE_PRIVATE)
+        val current = ai.antigem.BuildConfig.VERSION_CODE
+        val last = prefs.getInt("last_version_code", 0)
+        if (last == 0) {
+            prefs.edit().putInt("last_version_code", current).apply()
+        } else if (current > last) {
+            prefs.edit().putInt("last_version_code", current).apply()
+            showSuccess = true
+        }
+    }
+
+    if (showSuccess) {
+        AlertDialog(
+            onDismissRequest = { showSuccess = false },
+            icon = {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(QuotaGreen.copy(alpha = 0.16f))
+                        .border(1.dp, QuotaGreen.copy(alpha = 0.45f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = QuotaGreen,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
+            },
+            title = {
+                Text(
+                    text = "Update Successful!",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp
+                )
+            },
+            text = {
+                Text(
+                    text = "Cập nhật thành công lên AMETHYST v${ai.antigem.BuildConfig.VERSION_NAME}. Toàn bộ lịch sử chat, tài khoản và cấu hình đã được giữ nguyên.",
+                    fontSize = 13.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            },
+            confirmButton = {
+                Button(onClick = { showSuccess = false }) {
+                    Text("Tuyệt vời")
+                }
+            }
+        )
+    }
 }

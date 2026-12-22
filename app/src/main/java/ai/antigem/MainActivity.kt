@@ -1237,6 +1237,7 @@ class MainActivity : ComponentActivity() {
                                     else -> Unit
                                 }
                             }
+                            ai.antigem.ui.updater.AmethystUpdateSuccessWatcher()
                             }
                         }
                     }

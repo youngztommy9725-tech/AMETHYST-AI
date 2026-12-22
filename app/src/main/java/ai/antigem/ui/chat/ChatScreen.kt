@@ -3127,15 +3127,11 @@ fun ChatScreen(
                                 }
                             } else {
                                 if (minHeight >= 124.dp || !isFreshNewChat) {
-                                    Text(
-                                        text = L.chat.screen.whatAreWeBuilding,
-                                        fontSize = 22.sp,
-                                        lineHeight = 28.sp,
-                                        letterSpacing = (-0.55).sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurface,
-                                        textAlign = TextAlign.Center,
-                                        modifier = Modifier.semantics { heading() }
+                                    ai.antigem.ui.components.AmethystAssistantDashboard(
+                                        compact = compact,
+                                        onQuickPrompt = { prompt ->
+                                            inputState.setTextAndPlaceCursorAtEnd(prompt)
+                                        }
                                     )
                                 }
                             }

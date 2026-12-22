@@ -57,6 +57,7 @@ object GlobalContext {
         if (sp != null) return
         val p = context.applicationContext.getSharedPreferences("global_context", Context.MODE_PRIVATE)
         PromptVariables.init(context, p)
+        AmethystAssistant.init(context)
         filesDir = context.applicationContext.filesDir.absolutePath
         ai.antigem.data.render.RenderBundle.init(context)
         _builtInEnabled.value = p.getBoolean("builtin_enabled", true)
@@ -138,7 +139,7 @@ object GlobalContext {
         append("$h Where you run\n")
         when (runPlace) {
             RunPlace.ANTIGEM -> {
-                append("- Android, in the AntiGem app's built-in Linux environment (Termux packages), as the app's own user. There is no sudo; /tmp, /usr and /etc are not usable.\n")
+                append("- Android, in the AMETHYST app's built-in Linux environment (Termux packages), as the app's own user. There is no sudo; /tmp, /usr and /etc are not usable.\n")
                 append("- Temporary files: use \$TMPDIR ($filesDir/usr/tmp), never /tmp. Install packages with `pkg install <name>`.\n")
                 append("- Home is \$HOME ($filesDir/home); phone storage is /sdcard.\n")
                 append("- Root & phone access: the phone may be rooted (`su -c '…'`), connected to adb (`adb shell …`) or have Shizuku (`rish -c '…'`). Never use any of them on your own; only when the user asks you to.\n\n")
@@ -185,6 +186,7 @@ object GlobalContext {
     }
 
     private fun firstAppBody(): String = buildList {
+        AmethystAssistant.buildPromptSection()?.let { add(it) }
         if (_builtInEnabled.value) add(builtInText())
         // Settings → STEM & diagrams: the extra blocks this chat renders (normal chats only, not Jarvis)
         ai.antigem.data.render.RenderBundle.promptSection(canReadFiles = canReadAppFiles)?.let { add(it) }

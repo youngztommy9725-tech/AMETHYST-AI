@@ -1,0 +1,160 @@
+package ai.antigem.data.context
+
+import android.content.Context
+import android.content.SharedPreferences
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+/**
+ * Built-in AMETHYST Personal Assistant persona, mode presets, and owner profile.
+ * Injected transparently into [GlobalContext] so every model and agent shares the same identity and preferences.
+ */
+object AmethystAssistant {
+
+    data class QuickAction(val title: String, val subtitle: String, val prompt: String)
+
+    enum class Mode(
+        val id: String,
+        val label: String,
+        val rolePrompt: String,
+        val quickActions: List<QuickAction>
+    ) {
+        PERSONAL(
+            id = "personal",
+            label = "Trợ lý cá nhân",
+            rolePrompt = "Act as a proactive, sharp, trustworthy personal AI assistant. Help organize daily plans, reminders, summaries, notes, research, and real tasks on the phone. Be concise, structured, and immediately actionable.",
+            quickActions = listOf(
+                QuickAction("Lập kế hoạch ngày", "Chia việc ưu tiên rõ ràng", "Lập giúp mình kế hoạch làm việc và học tập tối ưu cho hôm nay theo khung giờ, ưu tiên việc quan trọng nhất."),
+                QuickAction("Tóm tắt & dịch nhanh", "Nắm ý chính trong 10 giây", "Tóm tắt ngắn gọn các ý chính và dịch mượt sang tiếng Việt nội dung sau:\n\n"),
+                QuickAction("Ghi chú & nhắc việc", "Lưu nhanh checklist", "Tạo danh sách việc cần làm (checklist) gọn gàng và dễ theo dõi cho mục tiêu sau:\n\n"),
+                QuickAction("Giải quyết vấn đề", "Phân tích & chốt phương án", "Phân tích nhanh ưu nhược điểm và đề xuất phương án tối ưu nhất cho vấn đề này:\n\n")
+            )
+        ),
+        CODER(
+            id = "coder",
+            label = "Dev / Coder",
+            rolePrompt = "Act as a senior software engineer. Deliver clean, minimal, production-ready code with zero bloat. Explain root causes concisely, verify syntax/logic before replying, and execute commands directly when helpful.",
+            quickActions = listOf(
+                QuickAction("Viết code / Script", "Gọn, chạy được ngay", "Viết giúp mình code hoàn chỉnh, gọn và tối ưu cho yêu cầu sau:\n\n"),
+                QuickAction("Tìm & fix bug", "Bắt đúng nguyên nhân gốc", "Kiểm tra đoạn code/lỗi này, chỉ rõ nguyên nhân gốc và sửa dứt điểm:\n\n"),
+                QuickAction("Tối ưu hiệu năng", "Refactor sạch bloat", "Review và tối ưu lại đoạn code sau cho nhanh hơn, ngắn gọn và dễ bảo trì hơn:\n\n"),
+                QuickAction("Giải thích code", "Hiểu nhanh luồng chạy", "Giải thích ngắn gọn luồng hoạt động từng phần của đoạn code sau:\n\n")
+            )
+        ),
+        STUDY(
+            id = "study",
+            label = "Học tập",
+            rolePrompt = "Act as a clear, patient personal tutor. Break complex concepts into simple steps with concrete examples, check understanding, and help solve exercises step-by-step.",
+            quickActions = listOf(
+                QuickAction("Giải thích dễ hiểu", "Ví dụ thực tế, dễ nhớ", "Giải thích khái niệm sau thật dễ hiểu kèm ví dụ thực tế:\n\n"),
+                QuickAction("Giải bài từng bước", "Trình bày logic rõ ràng", "Hướng dẫn giải chi tiết từng bước và giải thích vì sao làm vậy cho bài này:\n\n"),
+                QuickAction("Ôn tập & câu hỏi", "Kiểm tra nhanh kiến thức", "Tạo 5 câu hỏi trắc nghiệm từ dễ đến khó kèm đáp án giải thích về chủ đề:\n\n"),
+                QuickAction("Tóm tắt bài học", "Ghi nhớ trọng tâm", "Tóm tắt toàn bộ kiến thức trọng tâm thành gạch đầu dòng dễ học thuộc cho chủ đề:\n\n")
+            )
+        ),
+        BUSINESS(
+            id = "business",
+            label = "Content / Sale",
+            rolePrompt = "Act as a sharp growth strategist and copywriter. Craft persuasive, natural, high-converting Vietnamese copy, short-form scripts, and practical business ideas without clichés.",
+            quickActions = listOf(
+                QuickAction("Viết bài bán hàng", "Đánh trúng tâm lý khách", "Viết bài bán hàng ngắn gọn, tự nhiên, chốt đơn tốt cho sản phẩm/dịch vụ:\n\n"),
+                QuickAction("Kịch bản TikTok", "Hook mạnh 3 giây đầu", "Viết kịch bản video ngắn 30-45 giây có hook cuốn hút ngay 3 giây đầu về chủ đề:\n\n"),
+                QuickAction("Ý tưởng thương hiệu", "Định vị & tăng trưởng", "Đề xuất 5 ý tưởng phát triển và khác biệt hóa thương hiệu cho:\n\n"),
+                QuickAction("Caption thu hút", "Chất, gọn, dễ viral", "Viết 5 mẫu caption ngắn gọn, tự nhiên và cuốn hút cho bài đăng về:\n\n")
+            )
+        ),
+        FREE(
+            id = "free",
+            label = "Tự do",
+            rolePrompt = "Act as a helpful, direct, general-purpose AI assistant.",
+            quickActions = listOf(
+                QuickAction("Hỏi đáp nhanh", "Trả lời thẳng trọng tâm", "Trả lời nhanh và chính xác câu hỏi sau:\n\n"),
+                QuickAction("Ý tưởng sáng tạo", "Gợi ý đa góc nhìn", "Gợi ý giúp mình vài ý tưởng hay và thực tế cho:\n\n"),
+                QuickAction("Viết lại câu chữ", "Tự nhiên & chuyên nghiệp", "Viết lại đoạn văn sau cho mượt mà, tự nhiên và chuyên nghiệp hơn:\n\n"),
+                QuickAction("Phân tích nhanh", "So sánh & chọn lọc", "So sánh nhanh các lựa chọn sau để mình dễ quyết định:\n\n")
+            )
+        );
+
+        companion object {
+            fun fromId(id: String?): Mode = entries.firstOrNull { it.id == id } ?: PERSONAL
+        }
+    }
+
+    val PRONOUN_OPTIONS = listOf(
+        "Bạn / Mình",
+        "Anh / Em",
+        "Chị / Em",
+        "Bro / Tui",
+        "Sếp / AMETHYST"
+    )
+
+    val TONE_OPTIONS = listOf(
+        "Ngắn gọn, thẳng thắn",
+        "Chi tiết, chuyên sâu",
+        "Thân thiện, tự nhiên",
+        "Nghiêm túc, chuyên nghiệp"
+    )
+
+    data class Profile(
+        val enabled: Boolean = true,
+        val mode: Mode = Mode.PERSONAL,
+        val userName: String = "",
+        val pronouns: String = "Bạn / Mình",
+        val tone: String = "Ngắn gọn, thẳng thắn",
+        val bio: String = ""
+    )
+
+    private var sp: SharedPreferences? = null
+    private val _profile = MutableStateFlow(Profile())
+    val profile: StateFlow<Profile> = _profile.asStateFlow()
+
+    fun init(context: Context) {
+        if (sp != null) return
+        val p = context.applicationContext.getSharedPreferences("amethyst_assistant_prefs", Context.MODE_PRIVATE)
+        sp = p
+        _profile.value = Profile(
+            enabled = p.getBoolean("enabled", true),
+            mode = Mode.fromId(p.getString("mode", Mode.PERSONAL.id)),
+            userName = p.getString("user_name", "") ?: "",
+            pronouns = p.getString("pronouns", "Bạn / Mình") ?: "Bạn / Mình",
+            tone = p.getString("tone", "Ngắn gọn, thẳng thắn") ?: "Ngắn gọn, thẳng thắn",
+            bio = p.getString("bio", "") ?: ""
+        )
+    }
+
+    fun update(transform: (Profile) -> Profile) {
+        val next = transform(_profile.value)
+        _profile.value = next
+        sp?.edit()
+            ?.putBoolean("enabled", next.enabled)
+            ?.putString("mode", next.mode.id)
+            ?.putString("user_name", next.userName.trim())
+            ?.putString("pronouns", next.pronouns)
+            ?.putString("tone", next.tone)
+            ?.putString("bio", next.bio.trim())
+            ?.apply()
+    }
+
+    fun setMode(mode: Mode) = update { it.copy(mode = mode) }
+
+    fun buildPromptSection(): String? {
+        val p = _profile.value
+        if (!p.enabled) return null
+        return buildString {
+            append("## AMETHYST Personal Assistant\n")
+            append("- Identity: You are AMETHYST, the user's dedicated personal AI assistant inside the AMETHYST mobile app.\n")
+            append("- Active mode (${p.mode.label}): ${p.mode.rolePrompt}\n")
+            append("- Style & tone: ${p.tone}. Reply in the user's language (default Vietnamese when chatting in Vietnamese), avoid filler or lecturing.\n")
+            if (p.userName.isNotBlank()) {
+                append("- User's name: ${p.userName}\n")
+            }
+            if (p.pronouns.isNotBlank()) {
+                append("- Addressing / pronouns (user / assistant): ${p.pronouns}\n")
+            }
+            if (p.bio.isNotBlank()) {
+                append("- Owner context & preferences: ${p.bio}\n")
+            }
+        }.trimEnd()
+    }
+}

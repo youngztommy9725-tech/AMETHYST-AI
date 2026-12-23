@@ -45,13 +45,13 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 173,
-    "version_name": "3.0.0-beta.2",
+    "version_code": 174,
+    "version_name": "3.0.0-beta.3",
     "changelog": [
-      "AMETHYST AI v3.0.0-beta.2: Outdated Client auto-update & Update Successful notice",
-      "Thêm 3 Pet độc quyền (Amethyst, Kuro, Nova) + 4 cảm xúc biểu cảm mới (EXCITED, SHY, PROUD, SAD)",
-      "Bật sẵn Eco Quota Saver & nút Tối ưu prompt 1 chạm cho Antigravity, Claude Code & Codex",
-      "Giao diện Quiet Luxury tối giản, bỏ quiz 7 câu & splash hệ thống AMETHYST"
+      "AMETHYST AI v3.0.0-beta.3: Thêm Quick Settings Tile (kéo thanh thông báo mở nhanh AMETHYST từ mọi app)",
+      "Bật sẵn Clean Prompt & Eco Quota Saver mặc định cho Antigravity, Claude Code & Codex",
+      "Hỗ trợ đồng bộ hệ sinh thái AMETHYST iOS Edition (.mobileconfig + WebApp v2.0)",
+      "Outdated Client tự động cập nhật 1 chạm & thông báo Update Successful"
     ]
   },
   "alpha": {

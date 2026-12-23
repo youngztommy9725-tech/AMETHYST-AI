@@ -45,11 +45,11 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 178,
-    "version_name": "3.0.0-beta.7",
+    "version_code": 179,
+    "version_name": "3.0.0-beta.8",
     "changelog": [
-      "OsmiCLI v3.0.0-beta.7: Dọn sạch 100% nhãn AMETHYST sang OsmiCLI (Drawer, Widget, Teams, Updater, Quick Tile, Menu bôi đen) — Rebrand toàn diện sang OSMIUM — logo hợp kim Osmium-Cyan & giao diện màn hình chính tinh giản tối đa (bỏ tab & thẻ rườm rà)",
-      "Giữ nguyên đầy đủ sức mạnh: 23+ Model AI, Linux Terminal, Code Editor, ACTION_PROCESS_TEXT ('Hỏi OSMIUM'), Thumb-Zone Haptic & Quick Settings Tile",
+      "OSMIUM v3.0.0-beta.8: Đổi tiêu đề thanh bên sang chữ OSMIUM hiệu ứng Rainbow chuyển động mượt + chuyển nút liên hệ sang Zalo Admin (bỏ link Telegram)",
+      "Giữ nguyên đầy đủ sức mạnh: 23+ Model AI, Linux Terminal, Code Editor, ACTION_PROCESS_TEXT ('Hỏi OsmiCLI'), Eco Quota Saver & Clean Prompt",
       "Cập nhật tự động 1 chạm không mất dữ liệu"
     ]
   },

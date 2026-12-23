@@ -7,8 +7,14 @@ import ai.antigem.theme.ChatType
 import ai.antigem.ui.chat.floatingBarInsets
 import ai.antigem.ui.components.*
 import android.content.Intent
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -38,6 +44,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
@@ -111,19 +118,45 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIconImage(
-                contentDescription = "OsmiCLI",
+                contentDescription = "OSMIUM",
                 modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(7.dp))
                     .border(0.75.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(7.dp))
             )
             Spacer(Modifier.width(10.dp))
+            val rainbowTransition = rememberInfiniteTransition(label = "osmiumRainbow")
+            val rainbowShift by rainbowTransition.animateFloat(
+                initialValue = 0f,
+                targetValue = 360f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 3600, easing = LinearEasing),
+                    repeatMode = RepeatMode.Restart
+                ),
+                label = "rainbowShift"
+            )
+            val rainbowBrush = Brush.linearGradient(
+                colors = listOf(
+                    Color(0xFFFF5E7E),
+                    Color(0xFFFFB84D),
+                    Color(0xFF4ADE80),
+                    Color(0xFF38E8F0),
+                    Color(0xFF818CF8),
+                    Color(0xFFE879F9),
+                    Color(0xFFFF5E7E)
+                ),
+                start = Offset(rainbowShift, 0f),
+                end = Offset(rainbowShift + 260f, 40f),
+                tileMode = TileMode.Repeated
+            )
             Text(
-                "OsmiCLI",
-                color = MaterialTheme.colorScheme.onSurface,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 0.6.sp,
+                "OSMIUM",
+                style = TextStyle(
+                    brush = rainbowBrush,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.4.sp
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -148,9 +181,9 @@ internal fun HistoryShortcuts(onAccounts: (() -> Unit)?, pcButton: (@Composable 
             pcButton()
         }
         ShortcutDivider()
-        HistoryShortcut(MiuixIcons.Symbol.Contacts, "Cộng đồng @kryptxyz") {
+        HistoryShortcut(MiuixIcons.Symbol.Contacts, "Liên hệ Admin (Zalo)") {
             runCatching {
-                context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://t.me/kryptxyz")))
+                context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://chat.zalo.me/0767104150")))
             }
         }
     }

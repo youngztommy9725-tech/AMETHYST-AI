@@ -65,15 +65,16 @@ jobs:
         run: |
           VERSION_NAME=$(python3 scripts/release_version.py name)
           echo "tag=v$VERSION_NAME" >> "$GITHUB_OUTPUT"
-          echo "name=AMETHYST v$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "name=OSMIUM v$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Build AMETHYST Release APK (arm64)
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease -PappId=ai.amthyst -PappName=AMETHYST -Pabi=arm64 -Pnetcap=bundle
+          ./gradlew :app:assembleRelease -PappId=ai.amthyst -PappName=OSMIUM -Pabi=arm64 -Pnetcap=bundle
           mkdir -p output
-          cp app/build/outputs/apk/release/antiGem-release.apk output/AMETHYST.apk
-          ls -lh output/AMETHYST.apk
+          cp app/build/outputs/apk/release/antiGem-release.apk output/OSMIUM.apk
+          cp output/OSMIUM.apk output/AMETHYST.apk
+          ls -lh output/OSMIUM.apk
 
       - name: Remove Keystore
         if: always()
@@ -93,6 +94,8 @@ jobs:
           name: ${{ steps.version.outputs.name }}
           prerelease: false
           make_latest: true
-          files: output/AMETHYST.apk
+          files: |
+            output/OSMIUM.apk
+            output/AMETHYST.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -139,7 +139,7 @@ object GlobalContext {
         append("$h Where you run\n")
         when (runPlace) {
             RunPlace.ANTIGEM -> {
-                append("- Android, in the AMETHYST app's built-in Linux environment (Termux packages), as the app's own user. There is no sudo; /tmp, /usr and /etc are not usable.\n")
+                append("- Android, in the OsmiCLI app's built-in Linux environment (Termux packages), as the app's own user. There is no sudo; /tmp, /usr and /etc are not usable.\n")
                 append("- Temporary files: use \$TMPDIR ($filesDir/usr/tmp), never /tmp. Install packages with `pkg install <name>`.\n")
                 append("- Home is \$HOME ($filesDir/home); phone storage is /sdcard.\n")
                 append("- Root & phone access: the phone may be rooted (`su -c '…'`), connected to adb (`adb shell …`) or have Shizuku (`rish -c '…'`). Never use any of them on your own; only when the user asks you to.\n\n")

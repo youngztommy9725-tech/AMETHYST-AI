@@ -87,7 +87,7 @@ object AmethystAssistant {
         "Anh / Em",
         "Chị / Em",
         "Bro / Tui",
-        "Sếp / AMETHYST"
+        "Sếp / OsmiCLI"
     )
 
     val TONE_OPTIONS = listOf(
@@ -123,7 +123,7 @@ object AmethystAssistant {
             val head = lines.take(35).joinToString("\n")
             val tail = lines.takeLast(50).joinToString("\n")
             val trimmed = lines.size - 85
-            cleaned = "$head\n\n... [OSMIUM Quota Saver: trimmed $trimmed middle log lines] ...\n\n$tail"
+            cleaned = "$head\n\n... [OsmiCLI Quota Saver: trimmed $trimmed middle log lines] ...\n\n$tail"
         }
         cleaned = MULTI_BLANK_REGEX.replace(cleaned, "\n\n")
         return cleaned
@@ -183,8 +183,8 @@ object AmethystAssistant {
         val p = _profile.value
         if (!p.enabled) return null
         return buildString {
-            append("## OSMIUM Personal Assistant\n")
-            append("- Identity: You are OSMIUM, the user's dedicated personal AI assistant inside the OSMIUM mobile app.\n")
+            append("## OsmiCLI Personal Assistant\n")
+            append("- Identity: You are OsmiCLI, the user's dedicated personal AI assistant inside the OsmiCLI mobile app.\n")
             append("- Active mode (${p.mode.label}): ${p.mode.rolePrompt}\n")
             append("- Style & tone: ${p.tone}. Reply in the user's language (default Vietnamese when chatting in Vietnamese), avoid filler or lecturing.\n")
             if (p.userName.isNotBlank()) {

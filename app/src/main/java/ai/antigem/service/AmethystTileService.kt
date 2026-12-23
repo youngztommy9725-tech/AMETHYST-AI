@@ -16,7 +16,7 @@ class AmethystTileService : TileService() {
         super.onStartListening()
         qsTile?.let { tile ->
             tile.state = Tile.STATE_ACTIVE
-            tile.label = "OSMIUM"
+            tile.label = "OsmiCLI"
             tile.updateTile()
         }
     }

@@ -65,12 +65,12 @@ jobs:
         run: |
           VERSION_NAME=$(python3 scripts/release_version.py name)
           echo "tag=v$VERSION_NAME" >> "$GITHUB_OUTPUT"
-          echo "name=OSMIUM v$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "name=OsmiCLI v$VERSION_NAME" >> "$GITHUB_OUTPUT"
 
       - name: Build AMETHYST Release APK (arm64)
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleRelease -PappId=ai.amthyst -PappName=OSMIUM -Pabi=arm64 -Pnetcap=bundle
+          ./gradlew :app:assembleRelease -PappId=ai.amthyst -PappName=OsmiCLI -Pabi=arm64 -Pnetcap=bundle
           mkdir -p output
           cp app/build/outputs/apk/release/antiGem-release.apk output/OSMIUM.apk
           cp output/OSMIUM.apk output/AMETHYST.apk

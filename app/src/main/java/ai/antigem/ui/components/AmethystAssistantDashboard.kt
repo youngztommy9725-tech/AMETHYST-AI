@@ -63,7 +63,7 @@ fun AmethystAssistantDashboard(
     ) {
         if (!compact) {
             AppIconImage(
-                contentDescription = "AMETHYST",
+                contentDescription = "OsmiCLI",
                 modifier = Modifier
                     .size(52.dp)
                     .clip(RoundedCornerShape(14.dp))
@@ -183,7 +183,7 @@ fun AmethystProfileDialogPublic(
         title = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIconImage(
-                    contentDescription = "AMETHYST",
+                    contentDescription = "OsmiCLI",
                     modifier = Modifier
                         .size(28.dp)
                         .clip(RoundedCornerShape(8.dp))
@@ -209,7 +209,7 @@ fun AmethystProfileDialogPublic(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Kích hoạt Persona AMETHYST", fontWeight = FontWeight.Medium, fontSize = 14.sp)
+                        Text("Kích hoạt Persona OsmiCLI", fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         Text(
                             "Áp dụng cho mọi model & cuộc trò chuyện",
                             fontSize = 12.sp,

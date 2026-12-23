@@ -518,7 +518,7 @@ fun AmethystUpdateSuccessWatcher() {
             },
             text = {
                 Text(
-                    text = "Cập nhật thành công lên AMETHYST v${ai.antigem.BuildConfig.VERSION_NAME}. Toàn bộ lịch sử chat, tài khoản và cấu hình đã được giữ nguyên.",
+                    text = "Cập nhật thành công lên OsmiCLI v${ai.antigem.BuildConfig.VERSION_NAME}. Toàn bộ lịch sử chat, tài khoản và cấu hình đã được giữ nguyên.",
                     fontSize = 13.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

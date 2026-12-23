@@ -111,7 +111,7 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIconImage(
-                contentDescription = "AMETHYST",
+                contentDescription = "OsmiCLI",
                 modifier = Modifier
                     .size(24.dp)
                     .clip(RoundedCornerShape(7.dp))
@@ -119,7 +119,7 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
             )
             Spacer(Modifier.width(10.dp))
             Text(
-                "AMETHYST",
+                "OsmiCLI",
                 color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,

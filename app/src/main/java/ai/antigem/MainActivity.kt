@@ -1353,7 +1353,7 @@ class MainActivity : ComponentActivity() {
             if (!selected.isNullOrBlank()) {
                 val clean = ai.antigem.data.context.AmethystAssistant.optimizePrompt(selected)
                 ai.antigem.data.files.IncomingShare.offer(
-                    listOf(ai.antigem.data.files.IncomingShare.textItem(clean, "Hỏi AMETHYST"))
+                    listOf(ai.antigem.data.files.IncomingShare.textItem(clean, "Hỏi OsmiCLI"))
                 )
             }
             return

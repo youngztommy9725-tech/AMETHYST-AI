@@ -28,7 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ai.antigem.data.context.AmethystAssistant
-import java.util.Calendar
+import java.util.Locale
 
 /**
  * Quiet-luxury editorial empty-chat dashboard (Linear / Claude / Apple aesthetic).
@@ -50,13 +50,11 @@ fun AmethystAssistantDashboard(
     val selectedBg = onSurface.copy(alpha = 0.12f)
 
     val greeting = remember(profile.userName) {
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        val base = when {
-            hour < 12 -> "Chào buổi sáng"
-            hour < 18 -> "Chào buổi chiều"
-            else -> "Chào buổi tối"
-        }
-        if (profile.userName.isNotBlank()) "$base, ${profile.userName}" else base
+        val isVi = Locale.getDefault().language.equals("vi", ignoreCase = true)
+        val base = if (isVi) "Hôm nay cần làm gì?" else "What can I help with?"
+        if (profile.userName.isNotBlank()) {
+            if (isVi) "Hôm nay cần làm gì, ${profile.userName}?" else "What can I help with, ${profile.userName}?"
+        } else base
     }
 
     Column(

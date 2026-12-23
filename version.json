@@ -45,12 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 175,
-    "version_name": "3.0.0-beta.4",
+    "version_code": 176,
+    "version_name": "3.0.0-beta.5",
     "changelog": [
-      "AMETHYST AI v3.0.0-beta.4: Tích hợp ACTION_PROCESS_TEXT — bôi đen chữ ở bất kỳ app nào → bấm 'Hỏi AMETHYST' ngay",
-      "Chuyển thanh thao tác nhanh (Mode, Prompt mẫu, Tối ưu, Fix Terminal) xuống vùng ngón cái (Thumb-Zone) kèm rung Haptic nhẹ",
-      "Hỗ trợ biến động {{clipboard}} trong Prompt Vault (Dịch nhanh & Fix lỗi từ nội dung vừa copy)",
+      "AMETHYST AI v3.0.0-beta.5: Đổi tiêu đề màn hình chính sang phong cách tinh gọn ('Hôm nay cần làm gì?' / 'What can I help with?')",
+      "Tích hợp ACTION_PROCESS_TEXT — bôi đen chữ ở bất kỳ app nào → bấm 'Hỏi AMETHYST' ngay",
+      "Thanh thao tác nhanh vùng ngón cái (Thumb-Zone) kèm rung Haptic + biến {{clipboard}} + Fix Terminal",
       "Bật sẵn Smart Quota Continuity + Clean Prompt + Quick Settings Tile"
     ]
   },

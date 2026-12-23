@@ -1848,21 +1848,6 @@ fun ChatScreen(
                 backdrop = backdrop
             )
             }
-            if (!newChatEmpty && !isInFloatingWindow) {
-                ai.antigem.ui.components.AmethystActiveChatBar(
-                    onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) },
-                    onOptimizeInput = {
-                        val raw = inputState.text.toString()
-                        if (raw.isNotBlank()) {
-                            val opt = ai.antigem.data.context.AmethystAssistant.optimizePrompt(raw)
-                            inputState.setTextAndPlaceCursorAtEnd(opt)
-                            ai.antigem.MainActivity.showToast("Đã tối ưu prompt tiết kiệm quota")
-                        } else {
-                            ai.antigem.MainActivity.showToast("Nhập nội dung trước để tối ưu")
-                        }
-                    }
-                )
-            }
         }
     }
 
@@ -2546,6 +2531,21 @@ fun ChatScreen(
     }
 
     val chatFooter: @Composable ColumnScope.() -> Unit = {
+        if (!newChatEmpty && !isInFloatingWindow && !isReadOnlyChat) {
+            ai.antigem.ui.components.AmethystActiveChatBar(
+                onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) },
+                onOptimizeInput = {
+                    val raw = inputState.text.toString()
+                    if (raw.isNotBlank()) {
+                        val opt = ai.antigem.data.context.AmethystAssistant.optimizePrompt(raw)
+                        inputState.setTextAndPlaceCursorAtEnd(opt)
+                        ai.antigem.MainActivity.showToast("Đã tối ưu prompt tiết kiệm quota")
+                    } else {
+                        ai.antigem.MainActivity.showToast("Nhập nội dung trước để tối ưu")
+                    }
+                }
+            )
+        }
         if (isReadOnlyChat) {
             Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), content = chatAccessories)
         } else ChatInputBar(

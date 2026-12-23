@@ -1,5 +1,6 @@
 package ai.antigem.ui.components
 
+import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -12,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Book
+import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
@@ -21,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -33,6 +37,8 @@ object AmethystPromptTemplates {
     val categories = listOf("Tất cả", "Trợ lý", "Dev / Code", "Học tập", "Content / Sale")
 
     val all = listOf(
+        PromptTemplate("Trợ lý", "Dịch nhanh Clipboard", "Tự lấy nội dung vừa copy ({{clipboard}}) dịch mượt", "Dịch tự nhiên sang tiếng Việt nội dung vừa copy sau:\n\n{{clipboard}}"),
+        PromptTemplate("Dev / Code", "Fix lỗi từ Clipboard", "Tự dán log lỗi ({{clipboard}}) & tìm nguyên nhân gốc", "Tìm nguyên nhân gốc và sửa dứt điểm lỗi/code vừa copy sau:\n\n{{clipboard}}"),
         PromptTemplate("Trợ lý", "Lập kế hoạch ngày tối ưu", "Chia khung giờ & ưu tiên 3 việc quan trọng nhất", "Lập cho mình lịch trình tối ưu cho hôm nay theo khung giờ, ưu tiên 3 việc quan trọng nhất dựa trên danh sách sau:\n\n"),
         PromptTemplate("Trợ lý", "Tóm tắt văn bản siêu gọn", "Rút ra 5 gạch đầu dòng trọng tâm + hành động", "Tóm tắt nội dung sau thành tối đa 5 gạch đầu dòng sắc nét và nêu rõ việc cần làm tiếp theo:\n\n"),
         PromptTemplate("Trợ lý", "Soạn tin nhắn / Email chuyên nghiệp", "Lịch sự, đúng trọng tâm, không dài dòng", "Viết giúp mình một tin nhắn/email lịch sự, tự nhiên và đi thẳng vào vấn đề với nội dung:\n\n"),
@@ -65,6 +71,9 @@ fun AmethystActiveChatBar(
     onOptimizeInput: () -> Unit = {}
 ) {
     val profile by AmethystAssistant.profile.collectAsState()
+    val context = LocalContext.current
+    val view = LocalView.current
+    val tick = { view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
     var showModeDialog by remember { mutableStateOf(false) }
     var showPromptDialog by remember { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
@@ -77,17 +86,18 @@ fun AmethystActiveChatBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Quiet matte Mode Switcher Pill
+        // Quiet matte Mode Switcher Pill (Thumb-Zone)
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(999.dp))
                 .background(pillBg)
                 .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
-                .clickable { showModeDialog = true }
+                .clickable { tick(); showModeDialog = true }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -115,13 +125,13 @@ fun AmethystActiveChatBar(
             )
         }
 
-        // Quiet matte Prompt Library Pill
+        // Quiet matte Prompt Library Pill (supports {{clipboard}})
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(999.dp))
                 .background(pillBg)
                 .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
-                .clickable { showPromptDialog = true }
+                .clickable { tick(); showPromptDialog = true }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -146,7 +156,7 @@ fun AmethystActiveChatBar(
                 .clip(RoundedCornerShape(999.dp))
                 .background(pillBg)
                 .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
-                .clickable { onOptimizeInput() }
+                .clickable { tick(); onOptimizeInput() }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -164,12 +174,45 @@ fun AmethystActiveChatBar(
                 color = onSurface.copy(alpha = 0.9f)
             )
         }
+
+        // 1-tap Fix Last Terminal Error Pill
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(pillBg)
+                .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
+                .clickable {
+                    tick()
+                    val prompt = AmethystAssistant.expandVariables(
+                        context,
+                        "Kiểm tra lỗi lệnh Terminal vừa chạy gần nhất (hoặc log lỗi dưới đây), chỉ rõ nguyên nhân gốc và sửa dứt điểm:\n\n{{clipboard}}"
+                    )
+                    onInsertPrompt(prompt)
+                }
+                .padding(horizontal = 11.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Outlined.BugReport,
+                contentDescription = null,
+                tint = onVariant,
+                modifier = Modifier.size(12.dp)
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                text = "Fix Terminal",
+                fontSize = 11.5.sp,
+                fontWeight = FontWeight.Medium,
+                color = onSurface.copy(alpha = 0.9f)
+            )
+        }
     }
 
     if (showModeDialog) {
         AmethystModeQuickDialog(
             active = profile.mode,
             onSelect = { mode ->
+                tick()
                 AmethystAssistant.setMode(mode)
                 showModeDialog = false
             },
@@ -184,8 +227,9 @@ fun AmethystActiveChatBar(
     if (showPromptDialog) {
         AmethystPromptLibraryDialog(
             onSelectPrompt = { prompt ->
+                tick()
                 showPromptDialog = false
-                onInsertPrompt(prompt)
+                onInsertPrompt(AmethystAssistant.expandVariables(context, prompt))
             },
             onDismiss = { showPromptDialog = false }
         )

@@ -45,13 +45,13 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 174,
-    "version_name": "3.0.0-beta.3",
+    "version_code": 175,
+    "version_name": "3.0.0-beta.4",
     "changelog": [
-      "AMETHYST AI v3.0.0-beta.3: Thêm Quick Settings Tile (kéo thanh thông báo mở nhanh AMETHYST từ mọi app)",
-      "Bật sẵn Clean Prompt & Eco Quota Saver mặc định cho Antigravity, Claude Code & Codex",
-      "Hỗ trợ đồng bộ hệ sinh thái AMETHYST iOS Edition (.mobileconfig + WebApp v2.0)",
-      "Outdated Client tự động cập nhật 1 chạm & thông báo Update Successful"
+      "AMETHYST AI v3.0.0-beta.4: Tích hợp ACTION_PROCESS_TEXT — bôi đen chữ ở bất kỳ app nào → bấm 'Hỏi AMETHYST' ngay",
+      "Chuyển thanh thao tác nhanh (Mode, Prompt mẫu, Tối ưu, Fix Terminal) xuống vùng ngón cái (Thumb-Zone) kèm rung Haptic nhẹ",
+      "Hỗ trợ biến động {{clipboard}} trong Prompt Vault (Dịch nhanh & Fix lỗi từ nội dung vừa copy)",
+      "Bật sẵn Smart Quota Continuity + Clean Prompt + Quick Settings Tile"
     ]
   },
   "alpha": {

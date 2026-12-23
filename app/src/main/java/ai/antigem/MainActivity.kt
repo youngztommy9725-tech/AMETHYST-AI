@@ -1348,6 +1348,16 @@ class MainActivity : ComponentActivity() {
     private fun handleIncomingFileIntent(intent: Intent?) {
         if (intent == null) return
         val action = intent.action
+        if (action == Intent.ACTION_PROCESS_TEXT) {
+            val selected = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString()?.trim()
+            if (!selected.isNullOrBlank()) {
+                val clean = ai.antigem.data.context.AmethystAssistant.optimizePrompt(selected)
+                ai.antigem.data.files.IncomingShare.offer(
+                    listOf(ai.antigem.data.files.IncomingShare.textItem(clean, "Hỏi AMETHYST"))
+                )
+            }
+            return
+        }
         if (action != Intent.ACTION_VIEW && action != Intent.ACTION_SEND && action != Intent.ACTION_SEND_MULTIPLE) return
         val share = ai.antigem.data.files.IncomingShare
         // links (OAuth callbacks, web pages) are not files

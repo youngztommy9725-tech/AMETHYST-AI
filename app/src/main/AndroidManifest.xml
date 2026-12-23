@@ -147,6 +147,13 @@
                 <data android:mimeType="text/*" />
             </intent-filter>
 
+            <!-- System Text Selection Menu: "Hỏi AMETHYST" from any Android app -->
+            <intent-filter android:label="Hỏi AMETHYST">
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
             <!-- Receive shared .antigem, markdown, and text/code files from system share sheet -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

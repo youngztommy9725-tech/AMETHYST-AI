@@ -1,5 +1,6 @@
 package ai.antigem.data.context
 
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -99,6 +100,7 @@ object AmethystAssistant {
     data class Profile(
         val enabled: Boolean = true,
         val quotaSaver: Boolean = true,
+        val autoFallback: Boolean = true,
         val mode: Mode = Mode.PERSONAL,
         val userName: String = "",
         val pronouns: String = "Bạn / Mình",
@@ -127,6 +129,19 @@ object AmethystAssistant {
         return cleaned
     }
 
+    /**
+     * Expands dynamic prompt variables like {{clipboard}} from Android's system clipboard.
+     */
+    fun expandVariables(context: Context, template: String): String {
+        if (!template.contains("{{clipboard}}")) return template
+        val clip = runCatching {
+            val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+            cm?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()?.trim().orEmpty()
+        }.getOrDefault("")
+        val cleanClip = if (clip.isNotEmpty()) optimizePrompt(clip) else ""
+        return template.replace("{{clipboard}}", cleanClip)
+    }
+
     private var sp: SharedPreferences? = null
     private val _profile = MutableStateFlow(Profile())
     val profile: StateFlow<Profile> = _profile.asStateFlow()
@@ -138,6 +153,7 @@ object AmethystAssistant {
         _profile.value = Profile(
             enabled = p.getBoolean("enabled", true),
             quotaSaver = p.getBoolean("quota_saver", true),
+            autoFallback = p.getBoolean("auto_fallback", true),
             mode = Mode.fromId(p.getString("mode", Mode.PERSONAL.id)),
             userName = p.getString("user_name", "") ?: "",
             pronouns = p.getString("pronouns", "Bạn / Mình") ?: "Bạn / Mình",
@@ -152,6 +168,7 @@ object AmethystAssistant {
         sp?.edit()
             ?.putBoolean("enabled", next.enabled)
             ?.putBoolean("quota_saver", next.quotaSaver)
+            ?.putBoolean("auto_fallback", next.autoFallback)
             ?.putString("mode", next.mode.id)
             ?.putString("user_name", next.userName.trim())
             ?.putString("pronouns", next.pronouns)
@@ -181,6 +198,9 @@ object AmethystAssistant {
             }
             if (p.quotaSaver) {
                 append("- Quota Saver (Eco Mode — applies to Antigravity, Claude Code & Codex): Be maximally token-efficient. Never repeat the user's question, skip filler/intros/recaps, output only changed code hunks/diffs unless a full file is requested, and batch independent tool calls in parallel.\n")
+            }
+            if (p.autoFallback) {
+                append("- Smart Quota Continuity: Keep responses concise and self-contained so if a session switches models on quota limit, full context carries over cleanly.\n")
             }
         }.trimEnd()
     }

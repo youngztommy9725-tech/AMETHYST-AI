@@ -15,7 +15,22 @@ internal object ModernUi {
         private set
     private var liquidEnabled by mutableStateOf(false)
     private var liquid by mutableStateOf(LiquidGlass())
+    val isLiquidEnabled: Boolean get() = liquidEnabled
+    val liquidConfig: LiquidGlass get() = liquid
     const val LIQUID_CONFIRMATION = "iknowitmaycauselag"
+
+    fun setLiquidGlass(enabled: Boolean) {
+        if (enabled) {
+            if (!effects) {
+                effects = true
+                prefs.edit().putBoolean("chat_effects", true).apply()
+            }
+            liquidEnabled = true
+            prefs.edit().putBoolean("liquid_glass", true).apply()
+        } else {
+            disableLiquid()
+        }
+    }
 
     fun enableLiquid(confirmation: String) {
         if (!effects || confirmation != LIQUID_CONFIRMATION) return

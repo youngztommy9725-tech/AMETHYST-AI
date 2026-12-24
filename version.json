@@ -45,13 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 180,
-    "version_name": "3.0.0-beta.9",
+    "version_code": 181,
+    "version_name": "3.0.0-beta.10",
     "changelog": [
-      "OSMIUM v3.0.0-beta.9 (Full UI & Core Overhaul): Theme mặc định mới OSMIUM OLED (#090B0E + Cyan-Ice #5CE1E6) & Splash Screen tối giản đồng bộ nhận diện",
-      "Auto Clean Prompt khi bấm Gửi (tự động lọc mã màu ANSI & cắt log thừa, bật sẵn mặc định)",
-      "Mục OSMIUM Studio mới ngay đầu Settings: bật/tắt nhanh Eco Mode, Auto Clean Prompt, Sao lưu/Khôi phục JSON 1 chạm và Báo lỗi trực tiếp qua Zalo",
-      "Giữ nguyên chữ OSMIUM Rainbow ở thanh bên & cập nhật đè 1 chạm không mất dữ liệu"
+      "OSMIUM v3.0.0-beta.10 (Liquid Glass & Custom Theme Studio): Mở khóa 1 chạm hiệu ứng Liquid Glass (AGSL Shader) ngay trong OSMIUM Studio — bỏ bước nhập mã xác nhận",
+      "Thêm 3 preset kính lỏng 1 chạm (Mờ nhẹ · Kính lỏng iOS · Kính sâu) + thanh kéo tùy chỉnh trực tiếp Blur / Refraction / Tint & bật/tắt Animation Menu Motion",
+      "Nút Ảnh nền & Theme ngay trong OSMIUM Studio để tự chọn ảnh nền từ máy và thiết lập Custom Theme dễ dàng"
     ]
   },
   "alpha": {

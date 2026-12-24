@@ -3,6 +3,8 @@ package ai.antigem.ui.settings.home
 
 import ai.antigem.data.context.AmethystAssistant
 import ai.antigem.i18n.L
+import ai.antigem.theme.LiquidGlass
+import ai.antigem.theme.ModernUi
 import ai.antigem.theme.isAppInDarkTheme
 import ai.antigem.ui.components.AmethystProfileDialogPublic
 import ai.antigem.ui.components.AppIconImage
@@ -37,6 +39,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,7 +91,7 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
     }
     SettingsList {
         item("nav:osmium:STUDIO", "osmium_studio") {
-            OsmiumStudioCard(card)
+            OsmiumStudioCard(card) { open(THEMES) }
             Spacer(Modifier.height(SettingsGap))
         }
         item("nav:personal:THEMES", "theme") {
@@ -104,12 +107,17 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OsmiumStudioCard(cardColor: Color) {
+private fun OsmiumStudioCard(cardColor: Color, onOpenThemes: () -> Unit) {
     val context = LocalContext.current
     val profile by AmethystAssistant.profile.collectAsState()
     var showProfileDialog by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     val hairline = colors.outlineVariant.copy(alpha = 0.55f)
+    val liquidSupported = ModernUi.motionSupported
+    val liquidOn = ModernUi.isLiquidEnabled
+    val liquidCfg = ModernUi.liquidConfig
+    val blurPct = ModernUi.blurPercent
+    val motionOn = ModernUi.menuMotion
 
     Column(
         modifier = Modifier
@@ -183,11 +191,101 @@ private fun OsmiumStudioCard(cardColor: Color) {
             )
         }
 
+        HorizontalDivider(thickness = 0.5.dp, color = hairline)
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Liquid Glass (Kính lỏng)", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text(
+                    if (liquidSupported) "AGSL Shader khúc xạ & làm mờ bề mặt theo ảnh nền"
+                    else "Yêu cầu Android 13+ có hỗ trợ AGSL Shader",
+                    fontSize = 11.5.sp,
+                    color = colors.onSurfaceVariant
+                )
+            }
+            Switch(
+                checked = liquidOn,
+                onCheckedChange = { checked ->
+                    if (checked && !liquidSupported) {
+                        Toast.makeText(context, "Thiết bị cần Android 13+ hỗ trợ AGSL Shader", Toast.LENGTH_SHORT).show()
+                    } else {
+                        ModernUi.setLiquidGlass(checked)
+                    }
+                }
+            )
+        }
+
+        if (liquidOn && liquidSupported) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OsmiumStudioChip("Mờ nhẹ") {
+                    ModernUi.useBlurPercent(55)
+                    ModernUi.adjustLiquid(LiquidGlass(saturation = 110, refractionDp = 10, tint = 28))
+                }
+                OsmiumStudioChip("Kính lỏng iOS") {
+                    ModernUi.useBlurPercent(105)
+                    ModernUi.adjustLiquid(LiquidGlass(saturation = 135, refractionDp = 20, tint = 18))
+                }
+                OsmiumStudioChip("Kính sâu") {
+                    ModernUi.useBlurPercent(150)
+                    ModernUi.adjustLiquid(LiquidGlass(saturation = 160, refractionDp = 28, tint = 14))
+                }
+            }
+
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Độ mờ Blur: ${blurPct}%", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+                Slider(
+                    value = blurPct.toFloat(),
+                    onValueChange = { ModernUi.useBlurPercent(it.toInt()) },
+                    valueRange = 0f..160f
+                )
+                Text("Khúc xạ kính (Refraction): ${liquidCfg.refractionDp}dp", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+                Slider(
+                    value = liquidCfg.refractionDp.toFloat(),
+                    onValueChange = { ModernUi.adjustLiquid(liquidCfg.copy(refractionDp = it.toInt())) },
+                    valueRange = 0f..LiquidGlass.MAX_REFRACTION.toFloat()
+                )
+                Text("Độ phủ bề mặt (Tint): ${liquidCfg.tint}%", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+                Slider(
+                    value = liquidCfg.tint.toFloat(),
+                    onValueChange = { ModernUi.adjustLiquid(liquidCfg.copy(tint = it.toInt())) },
+                    valueRange = 0f..LiquidGlass.MAX_TINT.toFloat()
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Hiệu ứng chuyển động (Motion)", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text("Animation mở menu & bảng điều khiển mượt mà", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            }
+            Switch(
+                checked = motionOn,
+                onCheckedChange = { checked -> ModernUi.animateMenus(checked) }
+            )
+        }
+
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            OsmiumStudioChip("Ảnh nền & Theme", onOpenThemes)
             OsmiumStudioChip("Hồ sơ AI") { showProfileDialog = true }
             OsmiumStudioChip("Sao lưu JSON") {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

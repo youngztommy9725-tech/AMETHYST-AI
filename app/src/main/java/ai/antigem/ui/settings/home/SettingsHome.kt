@@ -148,9 +148,9 @@ private fun OsmiumStudioCard(cardColor: Color, openSection: (SettingsSection) ->
                     color = colors.onSurface
                 )
                 Text(
-                    "Trung tâm tối ưu Quota, Clean Prompt & sao lưu cấu hình",
-                    fontSize = 12.sp,
-                    color = colors.onSurfaceVariant
+                    "Tiết kiệm thật: ${profile.totalCharsSaved} ký tự (~${profile.totalCharsSaved / 4} tok) · ${profile.totalPromptsCleaned} lần lọc",
+                    fontSize = 11.5.sp,
+                    color = colors.primary
                 )
             }
         }
@@ -277,6 +277,23 @@ private fun OsmiumStudioCard(cardColor: Color, openSection: (SettingsSection) ->
             Switch(
                 checked = motionOn,
                 onCheckedChange = { checked -> ModernUi.animateMenus(checked) }
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Logo OSMIUM Rainbow", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text("Tắt để dùng chữ ánh kim Cyan-Silver đồng bộ OLED", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            }
+            Switch(
+                checked = profile.rainbowTitle,
+                onCheckedChange = { checked -> AmethystAssistant.update { it.copy(rainbowTitle = checked) } }
             )
         }
 

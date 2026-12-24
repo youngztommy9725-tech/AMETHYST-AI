@@ -125,6 +125,7 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
                     .border(0.75.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f), RoundedCornerShape(7.dp))
             )
             Spacer(Modifier.width(10.dp))
+            val assistantProfile by ai.antigem.data.context.AmethystAssistant.profile.collectAsState()
             val rainbowTransition = rememberInfiniteTransition(label = "osmiumRainbow")
             val rainbowShift by rainbowTransition.animateFloat(
                 initialValue = 0f,
@@ -135,24 +136,30 @@ internal fun HistoryHeader(state: LazyListState, onNewChat: () -> Unit) {
                 ),
                 label = "rainbowShift"
             )
-            val rainbowBrush = Brush.linearGradient(
-                colors = listOf(
-                    Color(0xFFFF5E7E),
-                    Color(0xFFFFB84D),
-                    Color(0xFF4ADE80),
-                    Color(0xFF38E8F0),
-                    Color(0xFF818CF8),
-                    Color(0xFFE879F9),
-                    Color(0xFFFF5E7E)
-                ),
-                start = Offset(rainbowShift, 0f),
-                end = Offset(rainbowShift + 260f, 40f),
-                tileMode = TileMode.Repeated
-            )
+            val titleBrush = if (assistantProfile.rainbowTitle) {
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFFFF5E7E),
+                        Color(0xFFFFB84D),
+                        Color(0xFF4ADE80),
+                        Color(0xFF38E8F0),
+                        Color(0xFF818CF8),
+                        Color(0xFFE879F9),
+                        Color(0xFFFF5E7E)
+                    ),
+                    start = Offset(rainbowShift, 0f),
+                    end = Offset(rainbowShift + 260f, 40f),
+                    tileMode = TileMode.Repeated
+                )
+            } else {
+                Brush.linearGradient(
+                    colors = listOf(Color(0xFFF5F7FA), Color(0xFF67E8F9), Color(0xFFA5B4FC))
+                )
+            }
             Text(
                 "OSMIUM",
                 style = TextStyle(
-                    brush = rainbowBrush,
+                    brush = titleBrush,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.ExtraBold,
                     letterSpacing = 1.4.sp

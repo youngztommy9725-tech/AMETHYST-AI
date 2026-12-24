@@ -2647,8 +2647,11 @@ fun ChatScreen(
                 } else {
                     val outgoing = if (ai.antigem.data.context.AmethystAssistant.profile.value.autoCleanOnSend && !text.trimStart().startsWith("/")) {
                         val cleaned = ai.antigem.data.context.AmethystAssistant.optimizePrompt(text)
-                        if (cleaned.length + 24 < text.length) {
-                            ai.antigem.MainActivity.showToast("Clean Prompt: đã lọc gọn log thừa")
+                        val saved = text.length - cleaned.length
+                        if (saved >= 24) {
+                            ai.antigem.data.context.AmethystAssistant.recordCleanSavings(saved)
+                            val estTok = (saved / 4).coerceAtLeast(1)
+                            ai.antigem.MainActivity.showToast("Clean Prompt: đã lọc -$saved ký tự (~$estTok tok)")
                         }
                         cleaned.ifBlank { text }
                     } else {

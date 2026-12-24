@@ -102,6 +102,9 @@ object AmethystAssistant {
         val quotaSaver: Boolean = true,
         val autoCleanOnSend: Boolean = true,
         val autoFallback: Boolean = true,
+        val rainbowTitle: Boolean = false,
+        val totalCharsSaved: Long = 0L,
+        val totalPromptsCleaned: Int = 0,
         val mode: Mode = Mode.PERSONAL,
         val userName: String = "",
         val pronouns: String = "Bạn / Mình",
@@ -156,12 +159,25 @@ object AmethystAssistant {
             quotaSaver = p.getBoolean("quota_saver", true),
             autoCleanOnSend = p.getBoolean("auto_clean_on_send", true),
             autoFallback = p.getBoolean("auto_fallback", true),
+            rainbowTitle = p.getBoolean("rainbow_title", false),
+            totalCharsSaved = p.getLong("total_chars_saved", 0L),
+            totalPromptsCleaned = p.getInt("total_prompts_cleaned", 0),
             mode = Mode.fromId(p.getString("mode", Mode.PERSONAL.id)),
             userName = p.getString("user_name", "") ?: "",
             pronouns = p.getString("pronouns", "Bạn / Mình") ?: "Bạn / Mình",
             tone = p.getString("tone", "Ngắn gọn, thẳng thắn") ?: "Ngắn gọn, thẳng thắn",
             bio = p.getString("bio", "") ?: ""
         )
+    }
+
+    fun recordCleanSavings(charsSaved: Int) {
+        if (charsSaved <= 0) return
+        update {
+            it.copy(
+                totalCharsSaved = it.totalCharsSaved + charsSaved.toLong(),
+                totalPromptsCleaned = it.totalPromptsCleaned + 1
+            )
+        }
     }
 
     fun update(transform: (Profile) -> Profile) {
@@ -172,6 +188,9 @@ object AmethystAssistant {
             ?.putBoolean("quota_saver", next.quotaSaver)
             ?.putBoolean("auto_clean_on_send", next.autoCleanOnSend)
             ?.putBoolean("auto_fallback", next.autoFallback)
+            ?.putBoolean("rainbow_title", next.rainbowTitle)
+            ?.putLong("total_chars_saved", next.totalCharsSaved)
+            ?.putInt("total_prompts_cleaned", next.totalPromptsCleaned)
             ?.putString("mode", next.mode.id)
             ?.putString("user_name", next.userName.trim())
             ?.putString("pronouns", next.pronouns)

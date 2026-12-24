@@ -30,6 +30,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ai.antigem.data.context.AmethystAssistant
+import ai.antigem.data.local.LocalTerminalManager
+import android.content.Context
 
 data class PromptTemplate(val category: String, val title: String, val desc: String, val prompt: String)
 
@@ -82,6 +84,53 @@ fun AmethystActiveChatBar(
     val onVariant = MaterialTheme.colorScheme.onSurfaceVariant
     val hairline = onSurface.copy(alpha = 0.10f)
     val pillBg = onSurface.copy(alpha = 0.05f)
+    val prefs = remember { context.getSharedPreferences("osmium_ui_prefs", Context.MODE_PRIVATE) }
+    var showQuickStart by remember { mutableStateOf(!prefs.getBoolean("osmium_quickstart_v1_done", false)) }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        if (showQuickStart) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF0E1520))
+                    .border(0.85.dp, Color(0xFF67E8F9).copy(alpha = 0.35f), RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(
+                        text = "OSMIUM Quick Start",
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF67E8F9)
+                    )
+                    Text(
+                        text = "Eco Mode & Auto Clean đã bật sẵn. Mở Cài đặt → OSMIUM Studio để chọn Claude Code / Codex / OpenCode hoặc bật Liquid Glass.",
+                        fontSize = 11.sp,
+                        lineHeight = 15.sp,
+                        color = onSurface.copy(alpha = 0.82f)
+                    )
+                }
+                Text(
+                    text = "Đã hiểu",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF07090D),
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(Color(0xFF67E8F9))
+                        .clickable {
+                            tick()
+                            prefs.edit().putBoolean("osmium_quickstart_v1_done", true).apply()
+                            showQuickStart = false
+                        }
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+            }
+        }
 
     Row(
         modifier = Modifier
@@ -183,10 +232,28 @@ fun AmethystActiveChatBar(
                 .border(0.75.dp, hairline, RoundedCornerShape(999.dp))
                 .clickable {
                     tick()
-                    val prompt = AmethystAssistant.expandVariables(
-                        context,
-                        "Kiểm tra lỗi lệnh Terminal vừa chạy gần nhất (hoặc log lỗi dưới đây), chỉ rõ nguyên nhân gốc và sửa dứt điểm:\n\n{{clipboard}}"
-                    )
+                    val activeId = LocalTerminalManager.activeSessionId.value
+                    val activeSession = LocalTerminalManager.sessions.value.find { it.id == activeId }
+                        ?: LocalTerminalManager.sessions.value.firstOrNull()
+                    val rawTranscript = try {
+                        activeSession?.terminalSession?.emulator?.screen?.getTranscriptText()
+                            ?.lines()
+                            ?.filter { it.isNotBlank() }
+                            ?.takeLast(35)
+                            ?.joinToString("\n")
+                            ?.trim()
+                            .orEmpty()
+                    } catch (_: Throwable) {
+                        ""
+                    }
+                    val prompt = if (rawTranscript.isNotBlank()) {
+                        "Phân tích lỗi từ phiên Linux Terminal gần nhất, chỉ rõ nguyên nhân gốc và đưa ra lệnh/bản sửa dứt điểm:\n\n```text\n$rawTranscript\n```"
+                    } else {
+                        AmethystAssistant.expandVariables(
+                            context,
+                            "Kiểm tra lỗi lệnh Terminal vừa chạy gần nhất (hoặc log lỗi dưới đây), chỉ rõ nguyên nhân gốc và sửa dứt điểm:\n\n{{clipboard}}"
+                        )
+                    }
                     onInsertPrompt(prompt)
                 }
                 .padding(horizontal = 11.dp, vertical = 5.dp),
@@ -206,6 +273,7 @@ fun AmethystActiveChatBar(
                 color = onSurface.copy(alpha = 0.9f)
             )
         }
+    }
     }
 
     if (showModeDialog) {

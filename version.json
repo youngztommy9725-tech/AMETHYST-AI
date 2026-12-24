@@ -45,12 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 183,
-    "version_name": "3.0.0-beta.12",
+    "version_code": 184,
+    "version_name": "3.0.0-beta.13",
     "changelog": [
-      "OSMIUM v3.0.0-beta.12 (Real Telemetry & Aesthetic Polish): Bộ đếm tiết kiệm Token / ký tự thật từ Auto Clean Prompt hiển thị trực tiếp trong OSMIUM Studio",
-      "Tùy chọn giao diện chữ OSMIUM ở thanh bên: ánh kim Cyan-Silver mặc định đồng bộ OLED hoặc bật Rainbow tùy thích",
-      "Giữ nguyên Multi-Agent CLI Hub (Claude Code · Codex · OpenCode · DeepSeek), Liquid Glass 1 chạm & cập nhật đè không mất dữ liệu"
+      "Fix Terminal 1 chạm tự động đọc 35 dòng log lỗi gần nhất trực tiếp từ phiên Linux Terminal đang mở (không cần copy thủ công)",
+      "Thêm thẻ Quick Start 1 lần cho người mới cài để nắm nhanh Multi-Agent CLI & Eco/Auto Clean Prompt",
+      "Chuẩn hóa GitHub Release sạch: loại bỏ tệp thừa AMETHYST.apk, tự động xuất mã kiểm chứng SHA-256 & Release Notes thật"
     ]
   },
   "alpha": {

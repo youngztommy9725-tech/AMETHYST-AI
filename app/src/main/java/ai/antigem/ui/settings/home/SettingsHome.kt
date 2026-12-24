@@ -91,7 +91,7 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
     }
     SettingsList {
         item("nav:osmium:STUDIO", "osmium_studio") {
-            OsmiumStudioCard(card) { open(THEMES) }
+            OsmiumStudioCard(card, open)
             Spacer(Modifier.height(SettingsGap))
         }
         item("nav:personal:THEMES", "theme") {
@@ -107,7 +107,7 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun OsmiumStudioCard(cardColor: Color, onOpenThemes: () -> Unit) {
+private fun OsmiumStudioCard(cardColor: Color, openSection: (SettingsSection) -> Unit) {
     val context = LocalContext.current
     val profile by AmethystAssistant.profile.collectAsState()
     var showProfileDialog by remember { mutableStateOf(false) }
@@ -280,12 +280,32 @@ private fun OsmiumStudioCard(cardColor: Color, onOpenThemes: () -> Unit) {
             )
         }
 
+        Text(
+            "Multi-Agent CLI Hub (1 chạm cài & cấu hình)",
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = colors.primary
+        )
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            OsmiumStudioChip("Ảnh nền & Theme", onOpenThemes)
+            OsmiumStudioChip("Claude Code") { openSection(CLAUDE_PAGE) }
+            OsmiumStudioChip("Codex") { openSection(CODEX_PAGE) }
+            OsmiumStudioChip("OpenCode") { openSection(OPENCODE_PAGE) }
+            OsmiumStudioChip("DeepSeek") { openSection(DSH_PAGE) }
+            OsmiumStudioChip("Tất cả Agent") { openSection(AGENTS) }
+        }
+
+        HorizontalDivider(thickness = 0.5.dp, color = hairline)
+
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OsmiumStudioChip("Ảnh nền & Theme") { openSection(THEMES) }
             OsmiumStudioChip("Hồ sơ AI") { showProfileDialog = true }
             OsmiumStudioChip("Sao lưu JSON") {
                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager

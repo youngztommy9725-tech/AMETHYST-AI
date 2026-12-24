@@ -236,7 +236,7 @@ object AmethystAssistant {
                 append("- Owner context & preferences: ${p.bio}\n")
             }
             if (p.quotaSaver) {
-                append("- Quota Saver (Eco Mode — applies to Antigravity, Claude Code & Codex): Be maximally token-efficient. Never repeat the user's question, skip filler/intros/recaps, output only changed code hunks/diffs unless a full file is requested, and batch independent tool calls in parallel.\n")
+                append("- Quota Saver (Eco Mode — applies to Claude Code, Codex, OpenCode, DeepSeek & Antigravity): Be maximally token-efficient. Never repeat the user's question, skip filler/intros/recaps, output only changed code hunks/diffs unless a full file is requested, and batch independent tool calls in parallel.\n")
             }
             if (p.autoFallback) {
                 append("- Smart Quota Continuity: Keep responses concise and self-contained so if a session switches models on quota limit, full context carries over cleanly.\n")

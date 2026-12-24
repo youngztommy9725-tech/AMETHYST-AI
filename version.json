@@ -45,12 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 181,
-    "version_name": "3.0.0-beta.10",
+    "version_code": 182,
+    "version_name": "3.0.0-beta.11",
     "changelog": [
-      "OSMIUM v3.0.0-beta.10 (Liquid Glass & Custom Theme Studio): Mở khóa 1 chạm hiệu ứng Liquid Glass (AGSL Shader) ngay trong OSMIUM Studio — bỏ bước nhập mã xác nhận",
-      "Thêm 3 preset kính lỏng 1 chạm (Mờ nhẹ · Kính lỏng iOS · Kính sâu) + thanh kéo tùy chỉnh trực tiếp Blur / Refraction / Tint & bật/tắt Animation Menu Motion",
-      "Nút Ảnh nền & Theme ngay trong OSMIUM Studio để tự chọn ảnh nền từ máy và thiết lập Custom Theme dễ dàng"
+      "OSMIUM v3.0.0-beta.11 (Multi-Agent CLI Hub): Thêm thanh truy cập nhanh 1 chạm cho Claude Code · OpenAI Codex · OpenCode · DeepSeek Harness ngay trong OSMIUM Studio",
+      "Mở rộng Eco Quota Saver & Auto Clean Prompt tối ưu cho cả 5 hệ Agent (Claude Code, Codex, OpenCode, DeepSeek, Antigravity)",
+      "Giữ nguyên Liquid Glass 1 chạm, Custom Wallpaper, Linux Terminal cục bộ & cập nhật đè không mất dữ liệu"
     ]
   },
   "alpha": {

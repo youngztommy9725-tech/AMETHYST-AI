@@ -45,12 +45,13 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 179,
-    "version_name": "3.0.0-beta.8",
+    "version_code": 180,
+    "version_name": "3.0.0-beta.9",
     "changelog": [
-      "OSMIUM v3.0.0-beta.8: Đổi tiêu đề thanh bên sang chữ OSMIUM hiệu ứng Rainbow chuyển động mượt + chuyển nút liên hệ sang Zalo Admin (bỏ link Telegram)",
-      "Giữ nguyên đầy đủ sức mạnh: 23+ Model AI, Linux Terminal, Code Editor, ACTION_PROCESS_TEXT ('Hỏi OsmiCLI'), Eco Quota Saver & Clean Prompt",
-      "Cập nhật tự động 1 chạm không mất dữ liệu"
+      "OSMIUM v3.0.0-beta.9 (Full UI & Core Overhaul): Theme mặc định mới OSMIUM OLED (#090B0E + Cyan-Ice #5CE1E6) & Splash Screen tối giản đồng bộ nhận diện",
+      "Auto Clean Prompt khi bấm Gửi (tự động lọc mã màu ANSI & cắt log thừa, bật sẵn mặc định)",
+      "Mục OSMIUM Studio mới ngay đầu Settings: bật/tắt nhanh Eco Mode, Auto Clean Prompt, Sao lưu/Khôi phục JSON 1 chạm và Báo lỗi trực tiếp qua Zalo",
+      "Giữ nguyên chữ OSMIUM Rainbow ở thanh bên & cập nhật đè 1 chạm không mất dữ liệu"
     ]
   },
   "alpha": {

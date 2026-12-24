@@ -2645,7 +2645,16 @@ fun ChatScreen(
                 if (appCmd != null) {
                     handleClaudeCommand(appCmd)
                 } else {
-                    if (!viewModel.sendMessage(text)) return@ChatInputBar
+                    val outgoing = if (ai.antigem.data.context.AmethystAssistant.profile.value.autoCleanOnSend && !text.trimStart().startsWith("/")) {
+                        val cleaned = ai.antigem.data.context.AmethystAssistant.optimizePrompt(text)
+                        if (cleaned.length + 24 < text.length) {
+                            ai.antigem.MainActivity.showToast("Clean Prompt: đã lọc gọn log thừa")
+                        }
+                        cleaned.ifBlank { text }
+                    } else {
+                        text
+                    }
+                    if (!viewModel.sendMessage(outgoing)) return@ChatInputBar
                     userSentMessageTrigger++
                 }
                 viewModel.clearDraft(activeDraftKey)

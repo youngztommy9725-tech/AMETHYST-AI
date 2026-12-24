@@ -100,6 +100,7 @@ object AmethystAssistant {
     data class Profile(
         val enabled: Boolean = true,
         val quotaSaver: Boolean = true,
+        val autoCleanOnSend: Boolean = true,
         val autoFallback: Boolean = true,
         val mode: Mode = Mode.PERSONAL,
         val userName: String = "",
@@ -153,6 +154,7 @@ object AmethystAssistant {
         _profile.value = Profile(
             enabled = p.getBoolean("enabled", true),
             quotaSaver = p.getBoolean("quota_saver", true),
+            autoCleanOnSend = p.getBoolean("auto_clean_on_send", true),
             autoFallback = p.getBoolean("auto_fallback", true),
             mode = Mode.fromId(p.getString("mode", Mode.PERSONAL.id)),
             userName = p.getString("user_name", "") ?: "",
@@ -168,6 +170,7 @@ object AmethystAssistant {
         sp?.edit()
             ?.putBoolean("enabled", next.enabled)
             ?.putBoolean("quota_saver", next.quotaSaver)
+            ?.putBoolean("auto_clean_on_send", next.autoCleanOnSend)
             ?.putBoolean("auto_fallback", next.autoFallback)
             ?.putString("mode", next.mode.id)
             ?.putString("user_name", next.userName.trim())
@@ -175,6 +178,42 @@ object AmethystAssistant {
             ?.putString("tone", next.tone)
             ?.putString("bio", next.bio.trim())
             ?.apply()
+    }
+
+    fun exportConfigJson(): String {
+        val p = _profile.value
+        return org.json.JSONObject().apply {
+            put("app", "OSMIUM")
+            put("enabled", p.enabled)
+            put("quota_saver", p.quotaSaver)
+            put("auto_clean_on_send", p.autoCleanOnSend)
+            put("auto_fallback", p.autoFallback)
+            put("mode", p.mode.id)
+            put("user_name", p.userName)
+            put("pronouns", p.pronouns)
+            put("tone", p.tone)
+            put("bio", p.bio)
+        }.toString(2)
+    }
+
+    fun importConfigJson(raw: String): Boolean {
+        return runCatching {
+            val o = org.json.JSONObject(raw.trim())
+            update { cur ->
+                cur.copy(
+                    enabled = o.optBoolean("enabled", cur.enabled),
+                    quotaSaver = o.optBoolean("quota_saver", cur.quotaSaver),
+                    autoCleanOnSend = o.optBoolean("auto_clean_on_send", cur.autoCleanOnSend),
+                    autoFallback = o.optBoolean("auto_fallback", cur.autoFallback),
+                    mode = Mode.fromId(o.optString("mode", cur.mode.id)),
+                    userName = o.optString("user_name", cur.userName),
+                    pronouns = o.optString("pronouns", cur.pronouns),
+                    tone = o.optString("tone", cur.tone),
+                    bio = o.optString("bio", cur.bio)
+                )
+            }
+            true
+        }.getOrDefault(false)
     }
 
     fun setMode(mode: Mode) = update { it.copy(mode = mode) }

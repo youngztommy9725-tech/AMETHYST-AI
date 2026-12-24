@@ -6,8 +6,7 @@
         <item name="android:windowBackground">@drawable/splash_background</item>
         <item name="android:windowSplashScreenBackground">@color/splash_bg</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_amethyst_icon</item>
-        <item name="android:windowSplashScreenAnimationDuration">250</item>
-        <item name="android:windowSplashScreenBrandingImage">@drawable/amethyst_wordmark</item>
+        <item name="android:windowSplashScreenAnimationDuration">220</item>
         <item name="android:statusBarColor">@color/splash_bg</item>
         <item name="android:windowLightStatusBar">@bool/splash_light_bars</item>
     </style>

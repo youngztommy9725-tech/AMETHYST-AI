@@ -173,6 +173,7 @@ fun AmethystProfileDialogPublic(
 ) {
     var enabled by remember { mutableStateOf(initial.enabled) }
     var quotaSaver by remember { mutableStateOf(initial.quotaSaver) }
+    var autoCleanOnSend by remember { mutableStateOf(initial.autoCleanOnSend) }
     var userName by remember { mutableStateOf(initial.userName) }
     var pronouns by remember { mutableStateOf(initial.pronouns) }
     var tone by remember { mutableStateOf(initial.tone) }
@@ -235,6 +236,22 @@ fun AmethystProfileDialogPublic(
                     Switch(checked = quotaSaver, onCheckedChange = { quotaSaver = it })
                 }
 
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Auto Clean Prompt khi gửi", fontWeight = FontWeight.Medium, fontSize = 14.sp)
+                        Text(
+                            "Tự lọc ANSI & cắt log thừa mỗi khi bấm Gửi",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(checked = autoCleanOnSend, onCheckedChange = { autoCleanOnSend = it })
+                }
+
                 OutlinedTextField(
                     value = userName,
                     onValueChange = { userName = it },
@@ -293,6 +310,7 @@ fun AmethystProfileDialogPublic(
                     initial.copy(
                         enabled = enabled,
                         quotaSaver = quotaSaver,
+                        autoCleanOnSend = autoCleanOnSend,
                         userName = userName,
                         pronouns = pronouns,
                         tone = tone,

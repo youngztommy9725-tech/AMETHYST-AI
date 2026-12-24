@@ -1,8 +1,11 @@
 // Adapted from Mangi-11/Eta 0fbbd4b, screens/settings/SettingsScreen.kt, GPL-3.0.
 package ai.antigem.ui.settings.home
 
+import ai.antigem.data.context.AmethystAssistant
 import ai.antigem.i18n.L
 import ai.antigem.theme.isAppInDarkTheme
+import ai.antigem.ui.components.AmethystProfileDialogPublic
+import ai.antigem.ui.components.AppIconImage
 import ai.antigem.ui.settings.SettingsRowItem
 import ai.antigem.ui.settings.SettingsSection
 import ai.antigem.ui.settings.SettingsSection.*
@@ -10,12 +13,47 @@ import ai.antigem.ui.settings.components.SettingsGap
 import ai.antigem.ui.settings.components.SettingsList
 import ai.antigem.ui.settings.navigation.SettingsAvailability
 import ai.antigem.ui.settings.navigationGroup
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** No runtime, account or package reads in the drawer's preparation slot. */
 @Composable
@@ -49,6 +87,10 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
         if (access.allows(DEVELOPER)) add(row(DEVELOPER, icons.Developer, violet))
     }
     SettingsList {
+        item("nav:osmium:STUDIO", "osmium_studio") {
+            OsmiumStudioCard(card)
+            Spacer(Modifier.height(SettingsGap))
+        }
         item("nav:personal:THEMES", "theme") {
             ThemeCard(orange) { open(THEMES) }
             Spacer(Modifier.height(SettingsGap))
@@ -57,6 +99,149 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
         navigationGroup("ai", ai, card)
         navigationGroup("workspace", workspace, card)
         navigationGroup("app", app, card)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OsmiumStudioCard(cardColor: Color) {
+    val context = LocalContext.current
+    val profile by AmethystAssistant.profile.collectAsState()
+    var showProfileDialog by remember { mutableStateOf(false) }
+    val colors = MaterialTheme.colorScheme
+    val hairline = colors.outlineVariant.copy(alpha = 0.55f)
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(cardColor)
+            .border(0.75.dp, hairline, RoundedCornerShape(16.dp))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AppIconImage(
+                contentDescription = "OSMIUM",
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(0.75.dp, hairline, RoundedCornerShape(8.dp))
+            )
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    "OSMIUM Studio",
+                    fontSize = 15.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colors.onSurface
+                )
+                Text(
+                    "Trung tâm tối ưu Quota, Clean Prompt & sao lưu cấu hình",
+                    fontSize = 12.sp,
+                    color = colors.onSurfaceVariant
+                )
+            }
+        }
+
+        HorizontalDivider(thickness = 0.5.dp, color = hairline)
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Tiết kiệm Quota (Eco Mode)", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text("Giảm token thừa cho AGY, Claude Code & Codex", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            }
+            Switch(
+                checked = profile.quotaSaver,
+                onCheckedChange = { checked -> AmethystAssistant.update { it.copy(quotaSaver = checked) } }
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Auto Clean Prompt khi gửi", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text("Tự lọc mã màu ANSI & cắt log dài trước khi gửi", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            }
+            Switch(
+                checked = profile.autoCleanOnSend,
+                onCheckedChange = { checked -> AmethystAssistant.update { it.copy(autoCleanOnSend = checked) } }
+            )
+        }
+
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            OsmiumStudioChip("Hồ sơ AI") { showProfileDialog = true }
+            OsmiumStudioChip("Sao lưu JSON") {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                cm?.setPrimaryClip(ClipData.newPlainText("OSMIUM Config", AmethystAssistant.exportConfigJson()))
+                Toast.makeText(context, "Đã copy bản sao lưu JSON vào Clipboard", Toast.LENGTH_SHORT).show()
+            }
+            OsmiumStudioChip("Khôi phục JSON") {
+                val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+                val clip = cm?.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                if (clip.isNotBlank() && AmethystAssistant.importConfigJson(clip)) {
+                    Toast.makeText(context, "Đã khôi phục cấu hình OSMIUM", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, "Clipboard chưa có JSON cấu hình OSMIUM hợp lệ", Toast.LENGTH_SHORT).show()
+                }
+            }
+            OsmiumStudioChip("Báo lỗi (Zalo)") {
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://chat.zalo.me/0767104150")))
+                }
+            }
+        }
+    }
+
+    if (showProfileDialog) {
+        AmethystProfileDialogPublic(
+            initial = profile,
+            onDismiss = { showProfileDialog = false },
+            onSave = { updated ->
+                AmethystAssistant.update { updated }
+                showProfileDialog = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun OsmiumStudioChip(label: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier = Modifier
+            .heightIn(min = 38.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(colors.surfaceContainerHigh)
+            .border(0.75.dp, colors.outlineVariant.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            label,
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.Medium,
+            color = colors.onSurface
+        )
     }
 }
 

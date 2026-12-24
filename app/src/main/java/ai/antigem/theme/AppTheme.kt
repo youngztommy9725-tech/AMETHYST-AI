@@ -321,7 +321,7 @@ object ThemeTokens {
 /** The themes that come with the app. */
 object BuiltInThemes {
     const val LIGHT_DEFAULT = "antigem_light"
-    const val DARK_DEFAULT = "nebula"
+    const val DARK_DEFAULT = "osmium_oled"
     /** The original AntiGem dark look (no longer the default; the id stays so a saved choice still finds it). */
     private const val ANTIGEM_DARK = "antigem_dark"
 
@@ -522,7 +522,12 @@ object BuiltInThemes {
                 0xFFFDF6E3, 0xFFFDF6E3, 0xFFFFFBEF, 0xFFEEE8D5, 0xFF073642, 0xFF586E75,
                 0xFF268BD2, 0xFF2AA198, 0xFF6C71C4, 0xFF859900, 0xFFB58900, 0xFFDC322F, 0xFF268BD2,
                 0xFF002B36, listOf(0xFF859900, 0xFFB58900, 0xFF2AA198, 0xFFD33682, 0xFF657B83, 0xFF268BD2, 0xFFCB4B16, 0xFF93A1A1)),
-            // dark: the same
+            // dark: OSMIUM OLED default + curated dark themes
+            seeded("osmium_oled", "OSMIUM OLED", "Nền đen OLED Obsidian cùng điểm nhấn hợp kim Cyan-Ice đồng bộ OSMIUM", true,
+                0xFF090B0E, 0xFF090B0E, 0xFF10151D, 0xFF171F2B, 0xFFF2F5F8, 0xFF8E9BAE,
+                0xFF5CE1E6, 0xFF38BDF8, 0xFF818CF8, 0xFF34D399, 0xFFFBBF24, 0xFFFB7185, 0xFF67E8F9,
+                0xFF070A0E, listOf(0xFF818CF8, 0xFF67E8F9, 0xFF86EFAC, 0xFFFDBA74, 0xFF5C6B7F, 0xFF5CE1E6, 0xFFFDE68A, 0xFFDCE4EC)
+            ).whiteOnRedButtons(),
             discord(),
             seeded("obsidian", L.theme.appTheme.obsidian, L.theme.appTheme.refinedDeepBlackWithLayeredSurfaces, true,
                 0xFF0D0E12, 0xFF0D0E12, 0xFF16181D, 0xFF1F2229, 0xFFECEDF0, 0xFF9297A3,

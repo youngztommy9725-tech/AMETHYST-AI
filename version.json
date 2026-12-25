@@ -45,12 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 184,
-    "version_name": "3.0.0-beta.13",
+    "version_code": 185,
+    "version_name": "3.0.0-beta.14",
     "changelog": [
-      "Fix Terminal 1 chạm tự động đọc 35 dòng log lỗi gần nhất trực tiếp từ phiên Linux Terminal đang mở (không cần copy thủ công)",
-      "Thêm thẻ Quick Start 1 lần cho người mới cài để nắm nhanh Multi-Agent CLI & Eco/Auto Clean Prompt",
-      "Chuẩn hóa GitHub Release sạch: loại bỏ tệp thừa AMETHYST.apk, tự động xuất mã kiểm chứng SHA-256 & Release Notes thật"
+      "Tự động tải & cài đặt skill CodeGraph mặc định cho toàn bộ 5 hệ Agent (Antigravity, Claude Code, Codex, OpenCode, DeepSeek) ngay khi mở app",
+      "Tích hợp sẵn công cụ phân tích AST CodeGraph cục bộ (~/.local/bin/osmi-codegraph.py) không cần cài thêm pip, kèm nút Cập nhật CodeGraph trong OSMIUM Studio",
+      "Giữ nguyên Fix Terminal đọc 35 dòng log lỗi thật, Liquid Glass AGSL, Auto Clean Prompt & cập nhật đè không mất dữ liệu"
     ]
   },
   "alpha": {

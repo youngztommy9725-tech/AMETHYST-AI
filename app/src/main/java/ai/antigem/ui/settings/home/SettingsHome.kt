@@ -191,6 +191,28 @@ private fun OsmiumStudioCard(cardColor: Color, openSection: (SettingsSection) ->
             )
         }
 
+        val cgStatus by ai.antigem.data.skills.CodeGraphInstaller.status.collectAsState()
+        val cgBusy by ai.antigem.data.skills.CodeGraphInstaller.busy.collectAsState()
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Text("CodeGraph Skill (Mặc định)", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = colors.onSurface)
+                Text("Tự động cài cho 5 Agent · $cgStatus", fontSize = 11.5.sp, color = colors.onSurfaceVariant)
+            }
+            OutlinedButton(
+                onClick = { ai.antigem.data.skills.CodeGraphInstaller.ensureInstalledAsync(context, forceDownload = true) },
+                enabled = !cgBusy,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+            ) {
+                Text(if (cgBusy) "Đang tải..." else "Cập nhật", fontSize = 12.sp)
+            }
+        }
+
         HorizontalDivider(thickness = 0.5.dp, color = hairline)
 
         Row(

@@ -203,6 +203,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        ai.antigem.data.skills.CodeGraphInstaller.ensureInstalledAsync(this)
         val app = application as AntiGemApplication
         if (!app.waitingForAlpha) prepareMain(savedInstanceState)
 

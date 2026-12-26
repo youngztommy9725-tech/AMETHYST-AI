@@ -45,12 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 185,
-    "version_name": "3.0.0-beta.14",
+    "version_code": 186,
+    "version_name": "3.0.0-beta.15",
     "changelog": [
-      "Tự động tải & cài đặt skill CodeGraph mặc định cho toàn bộ 5 hệ Agent (Antigravity, Claude Code, Codex, OpenCode, DeepSeek) ngay khi mở app",
-      "Tích hợp sẵn công cụ phân tích AST CodeGraph cục bộ (~/.local/bin/osmi-codegraph.py) không cần cài thêm pip, kèm nút Cập nhật CodeGraph trong OSMIUM Studio",
-      "Giữ nguyên Fix Terminal đọc 35 dòng log lỗi thật, Liquid Glass AGSL, Auto Clean Prompt & cập nhật đè không mất dữ liệu"
+      "Nâng cấp nút Tối ưu Prompt hoạt động thật: tự nhận diện ý định (Debug / UI / Code / Học tập) để tái cấu trúc prompt sắc nét ngay trong ô nhập, đồng thời nén log lặp & báo đúng số token tiết kiệm",
+      "Mở khóa thanh Quick Hub (Tối ưu Prompt · Fix Terminal · Thư viện mẫu) ngay từ màn hình New Chat",
+      "Giữ nguyên Auto CodeGraph Skill cho 5 Agent, Liquid Glass AGSL & cập nhật OTA giữ nguyên dữ liệu"
     ]
   },
   "alpha": {

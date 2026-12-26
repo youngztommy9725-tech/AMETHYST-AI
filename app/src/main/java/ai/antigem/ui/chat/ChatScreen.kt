@@ -2531,15 +2531,15 @@ fun ChatScreen(
     }
 
     val chatFooter: @Composable ColumnScope.() -> Unit = {
-        if (!newChatEmpty && !isInFloatingWindow && !isReadOnlyChat) {
+        if (!isInFloatingWindow && !isReadOnlyChat) {
             ai.antigem.ui.components.AmethystActiveChatBar(
                 onInsertPrompt = { prompt -> inputState.setTextAndPlaceCursorAtEnd(prompt) },
                 onOptimizeInput = {
                     val raw = inputState.text.toString()
                     if (raw.isNotBlank()) {
-                        val opt = ai.antigem.data.context.AmethystAssistant.optimizePrompt(raw)
+                        val (opt, msg) = ai.antigem.data.context.AmethystAssistant.enhancePromptForUser(raw)
                         inputState.setTextAndPlaceCursorAtEnd(opt)
-                        ai.antigem.MainActivity.showToast("Đã tối ưu prompt tiết kiệm quota")
+                        ai.antigem.MainActivity.showToast(msg)
                     } else {
                         ai.antigem.MainActivity.showToast("Nhập nội dung trước để tối ưu")
                     }

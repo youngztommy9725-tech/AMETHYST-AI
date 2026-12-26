@@ -122,15 +122,77 @@ object AmethystAssistant {
     fun optimizePrompt(raw: String): String {
         var cleaned = ANSI_REGEX.replace(raw, "").replace("\r\n", "\n").trim()
         if (cleaned.isEmpty()) return cleaned
-        val lines = cleaned.lines()
-        if (lines.size > 90) {
-            val head = lines.take(35).joinToString("\n")
-            val tail = lines.takeLast(50).joinToString("\n")
-            val trimmed = lines.size - 85
-            cleaned = "$head\n\n... [OsmiCLI Quota Saver: trimmed $trimmed middle log lines] ...\n\n$tail"
+        val rawLines = cleaned.lines().map { it.trimEnd() }
+        // Collapse consecutive identical lines (e.g. noisy repeated stacktrace/build warnings)
+        val deduped = ArrayList<String>(rawLines.size)
+        var prev: String? = null
+        var repeatCount = 0
+        for (ln in rawLines) {
+            if (ln.isNotBlank() && ln == prev) {
+                repeatCount++
+            } else {
+                if (repeatCount > 1) deduped.add("... [repeated ${repeatCount}x]")
+                deduped.add(ln)
+                prev = ln
+                repeatCount = 0
+            }
+        }
+        if (repeatCount > 1) deduped.add("... [repeated ${repeatCount}x]")
+
+        cleaned = if (deduped.size > 90) {
+            val head = deduped.take(35).joinToString("\n")
+            val tail = deduped.takeLast(50).joinToString("\n")
+            val trimmed = deduped.size - 85
+            "$head\n\n... [OSMIUM Quota Saver: trimmed $trimmed middle log lines] ...\n\n$tail"
+        } else {
+            deduped.joinToString("\n")
         }
         cleaned = MULTI_BLANK_REGEX.replace(cleaned, "\n\n")
         return cleaned
+    }
+
+    /**
+     * Interactive 1-tap Prompt Enhancer for the "Tối ưu Prompt" button:
+     * - Compresses long logs/ANSI dumps and reports exact char/token savings.
+     * - Rewrites normal/casual prompts into sharp, structured engineering prompts.
+     */
+    fun enhancePromptForUser(raw: String): Pair<String, String> {
+        val cleaned = optimizePrompt(raw)
+        if (cleaned.isBlank()) return "" to "Nhập nội dung trước để tối ưu"
+
+        val saved = (raw.length - cleaned.length).coerceAtLeast(0)
+        if (cleaned.lines().size >= 30 || saved >= 40) {
+            recordCleanSavings(saved)
+            return cleaned to "Đã nén -$saved ký tự (~${(saved / 4).coerceAtLeast(1)} tok)"
+        }
+
+        if (cleaned.contains("Mục tiêu:") || cleaned.contains("Tiêu chuẩn đầu ra:")) {
+            return cleaned to "Prompt đã được cấu trúc sẵn"
+        }
+
+        // Strip casual filler words while preserving core intent
+        val core = cleaned
+            .replace(Regex("(?i)\\b(giúp mình với|giúp t với|giùm mình|giùm t|hộ mình|làm hộ|đi mà|nha bạn|nhé bạn|please help me|pls)\\b"), "")
+            .replace(Regex("\\s{2,}"), " ")
+            .trim()
+            .ifBlank { cleaned }
+
+        val lower = core.lowercase()
+        val isFix = Regex("(lỗi|error|bug|fix|crash|exception|sửa|fail|không chạy|hỏng)").containsMatchIn(lower)
+        val isUi = Regex("(ui|ux|web|html|css|giao diện|landing|design|nút|màu|theme|layout)").containsMatchIn(lower)
+        val isCode = Regex("(code|script|viết|tạo|build|app|api|hàm|function|python|js|kotlin|lua|bot|tool)").containsMatchIn(lower)
+        val isStudy = Regex("(giải|bài tập|dịch|tóm tắt|ôn thi|trắc nghiệm|so sánh|giải thích)").containsMatchIn(lower)
+
+        val (roleTag, criteria) = when {
+            isFix -> "Debug & Fix" to "- Chỉ rõ nguyên nhân gốc ngắn gọn.\n- Đưa bản sửa hoàn chỉnh, không giải thích dài dòng.\n- Kiểm tra kỹ edge-case và cú pháp."
+            isUi -> "UI/UX Engineering" to "- Giao diện hiện đại, sạch, responsive mobile-first, tương phản cao.\n- Không nhồi hiệu ứng rác; code hoàn chỉnh chạy được ngay.\n- Trình bày ngắn gọn các thay đổi chính."
+            isCode -> "Implementation" to "- Viết code đầy đủ chạy ngay (không để TODO/placeholder).\n- Tối ưu gọn nhẹ, tránh bloat, kiểm tra cú pháp trước khi trả lời.\n- Tóm tắt ngắn cách chạy/kiểm thử."
+            isStudy -> "Trình bày rõ bản chất" to "- Giải thích trực diện, từng bước dễ hiểu, đúng trọng tâm.\n- Đưa ví dụ ngắn minh họa nếu cần, không viết lan man."
+            else -> "Trả lời trọng tâm" to "- Đi thẳng vào kết quả, súc tích, rõ ràng theo gạch đầu dòng.\n- Đề xuất bước tiếp theo thực tế nhất nếu có."
+        }
+
+        val upgraded = "[$roleTag]\nMục tiêu: $core\n\nTiêu chuẩn đầu ra:\n$criteria"
+        return upgraded to "Đã nâng cấp cấu trúc prompt ($roleTag)"
     }
 
     /**

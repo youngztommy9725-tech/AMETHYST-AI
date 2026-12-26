@@ -204,7 +204,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     private fun apkUrl(versionName: String, suffix: String) =
-        "https://github.com/youngztommy9725-tech/AMETHYST-AI/releases/download/v$versionName/AMETHYST.apk"
+        "https://github.com/youngztommy9725-tech/AMETHYST-AI/releases/download/v$versionName/OSMIUM.apk"
 
     /** Whether the release file is on GitHub (a release is published before CI has uploaded its APKs). */
     private fun isPublished(url: String): Boolean = try {

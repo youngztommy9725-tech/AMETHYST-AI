@@ -45,12 +45,11 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 186,
-    "version_name": "3.0.0-beta.15",
+    "version_code": 187,
+    "version_name": "3.0.0-beta.16",
     "changelog": [
-      "Nâng cấp nút Tối ưu Prompt hoạt động thật: tự nhận diện ý định (Debug / UI / Code / Học tập) để tái cấu trúc prompt sắc nét ngay trong ô nhập, đồng thời nén log lặp & báo đúng số token tiết kiệm",
-      "Mở khóa thanh Quick Hub (Tối ưu Prompt · Fix Terminal · Thư viện mẫu) ngay từ màn hình New Chat",
-      "Giữ nguyên Auto CodeGraph Skill cho 5 Agent, Liquid Glass AGSL & cập nhật OTA giữ nguyên dữ liệu"
+      "Vá lỗi cập nhật OTA trong app trỏ đúng tệp OSMIUM.apk trên GitHub Releases",
+      "Giữ trọn bộ Tối ưu Prompt thông minh (Debug/UI/Code/Học tập), Auto CodeGraph Skill cho 5 Agent & Liquid Glass AGSL"
     ]
   },
   "alpha": {

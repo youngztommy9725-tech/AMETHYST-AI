@@ -15,6 +15,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Book
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.SyncAlt
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -70,7 +71,8 @@ object AmethystPromptTemplates {
 @Composable
 fun AmethystActiveChatBar(
     onInsertPrompt: (String) -> Unit,
-    onOptimizeInput: () -> Unit = {}
+    onOptimizeInput: () -> Unit = {},
+    dualStudioViewModel: ai.antigem.ui.chat.ChatViewModel? = null
 ) {
     val profile by AmethystAssistant.profile.collectAsState()
     val context = LocalContext.current
@@ -79,6 +81,7 @@ fun AmethystActiveChatBar(
     var showModeDialog by remember { mutableStateOf(false) }
     var showPromptDialog by remember { mutableStateOf(false) }
     var showProfileDialog by remember { mutableStateOf(false) }
+    var showDualStudio by remember { mutableStateOf(false) }
 
     val onSurface = MaterialTheme.colorScheme.onSurface
     val onVariant = MaterialTheme.colorScheme.onSurfaceVariant
@@ -273,7 +276,40 @@ fun AmethystActiveChatBar(
                 color = onSurface.copy(alpha = 0.9f)
             )
         }
+
+        if (dualStudioViewModel != null) {
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0xFF67E8F9).copy(alpha = 0.12f))
+                    .border(0.75.dp, Color(0xFF67E8F9).copy(alpha = 0.45f), RoundedCornerShape(999.dp))
+                    .clickable { tick(); showDualStudio = true }
+                    .padding(horizontal = 11.dp, vertical = 5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.SyncAlt,
+                    contentDescription = null,
+                    tint = Color(0xFF67E8F9),
+                    modifier = Modifier.size(12.dp)
+                )
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = "Dual Studio",
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF67E8F9)
+                )
+            }
+        }
     }
+    }
+
+    if (showDualStudio && dualStudioViewModel != null) {
+        DualAgentStudioDialog(
+            viewModel = dualStudioViewModel,
+            onDismiss = { showDualStudio = false }
+        )
     }
 
     if (showModeDialog) {

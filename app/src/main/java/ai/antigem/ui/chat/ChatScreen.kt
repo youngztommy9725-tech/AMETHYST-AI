@@ -2543,7 +2543,8 @@ fun ChatScreen(
                     } else {
                         ai.antigem.MainActivity.showToast("Nhập nội dung trước để tối ưu")
                     }
-                }
+                },
+                dualStudioViewModel = viewModel
             )
         }
         if (isReadOnlyChat) {

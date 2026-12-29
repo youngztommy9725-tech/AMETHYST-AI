@@ -45,11 +45,12 @@
   ],
   "is_critical": true,
   "beta": {
-    "version_code": 188,
-    "version_name": "3.0.0-beta.17",
+    "version_code": 189,
+    "version_name": "3.0.0-beta.18",
     "changelog": [
-      "Mới: OSMIUM Dual-Agent Studio — 2 khung trò chuyện 2 model khác nhau tự đọc context & trao đổi giải quyết công việc (Ping-Pong tự động chốt [DONE] + Chạy Song song Đối chiếu & Hợp nhất)",
-      "Hỗ trợ chọn riêng Agent & Model (Antigravity, Claude Code, Codex, OpenCode, DeepSeek), chia đôi/phóng to từng khung, giới hạn vòng 2/4/6 chống đốt token"
+      "Đại cải cách OSMIUM Squad Studio: Giao diện chat chia đôi chuẩn native (~85% màn hình), thay toàn bộ DropdownMenu bằng BottomSheet tìm kiếm model sạch (ẩn mã MODEL_PLACEHOLDER_*)",
+      "Hỗ trợ 2 / 3 / 4 Agent phối hợp (Relay dây chuyền A→B→C→D chốt [DONE] + Chạy Song song Hợp nhất) và chọn nhiều Role cùng lúc cho 1 Agent (Architect, Coder, Reviewer, Debug, UI/UX, Security, Tối ưu, QA)",
+      "Hiển thị code block monospace có nút Copy 1 chạm, bong bóng user hiện tức thì, fix IME bàn phím & đồng bộ AGY ổn định hơn"
     ]
   },
   "alpha": {

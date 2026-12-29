@@ -295,7 +295,7 @@ fun AmethystActiveChatBar(
                 )
                 Spacer(Modifier.width(5.dp))
                 Text(
-                    text = "Dual Studio",
+                    text = "Squad Studio",
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Color(0xFF67E8F9)

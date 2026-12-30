@@ -1103,7 +1103,8 @@ private fun resolveModelDisplayName(models: List<AiModel>, modelId: String): Str
 
 private fun cleanModelSubtitle(model: AiModel): String {
     val parts = mutableListOf<String>()
-    if (!model.tier.isNullOrBlank()) parts.add(model.tier)
+    val tier = model.tier
+    if (!tier.isNullOrBlank()) parts.add(tier)
     if (model.supportsThinking) parts.add("Thinking")
     if (model.contextLimit > 0) parts.add("${model.contextLimit / 1000}k ctx")
     val idClean = model.id

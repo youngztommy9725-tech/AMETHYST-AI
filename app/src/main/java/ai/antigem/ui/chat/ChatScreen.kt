@@ -3646,8 +3646,8 @@ fun ChatScreen(
             !showThemePanel && !showPcSheet && overlaysForSettings?.menu == null && (overlaysForSettings?.sheets ?: 0) == 0
     }
 
-    LaunchedEffect(agyContextUsage?.usage, agyCompacting, isActivelyRunning, currentModel.contextLimit) {
-        val used = agyContextUsage?.usage?.toLong() ?: return@LaunchedEffect
+    LaunchedEffect(agyContextUsage?.usage?.estimated_tokens_used, agyCompacting, isActivelyRunning, currentModel.contextLimit) {
+        val used = agyContextUsage?.usage?.estimated_tokens_used?.toLong() ?: return@LaunchedEffect
         val limit = currentModel.contextLimit
         if (limit > 0 && used.toFloat() / limit >= 0.75f && !agyCompacting && !isActivelyRunning && used > lastAutoCompactUsage) {
             lastAutoCompactUsage = used

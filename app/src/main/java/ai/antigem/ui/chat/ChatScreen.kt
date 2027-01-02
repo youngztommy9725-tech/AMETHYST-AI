@@ -482,6 +482,15 @@ fun ChatScreen(
     val agyCompacting by viewModel.agyBackend.isCompacting.collectAsState()
     val agyContextUsage by viewModel.agyBackend.contextUsage.collectAsState()
     var showAgyContext by remember(currentConv?.id) { mutableStateOf(false) }
+    var lastAutoCompactUsage by remember(currentConv?.id) { mutableStateOf(0L) }
+    LaunchedEffect(agyContextUsage?.usage, agyCompacting, isActivelyRunning, currentModel.contextLimit) {
+        val used = agyContextUsage?.usage ?: return@LaunchedEffect
+        val limit = currentModel.contextLimit
+        if (limit > 0 && used.toFloat() / limit >= 0.75f && !agyCompacting && !isActivelyRunning && used > lastAutoCompactUsage) {
+            lastAutoCompactUsage = used
+            viewModel.sendMessage("/${ai.antigem.data.remote.SlashCommandsCache.COMPACT}")
+        }
+    }
     val bridgeStatusMessage by viewModel.bridgeStatusMessage.collectAsState()
     val isServerOnline by viewModel.isServerOnline.collectAsState()
     val isReconnecting by viewModel.isReconnecting.collectAsState()

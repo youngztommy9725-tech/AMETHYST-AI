@@ -483,14 +483,6 @@ fun ChatScreen(
     val agyContextUsage by viewModel.agyBackend.contextUsage.collectAsState()
     var showAgyContext by remember(currentConv?.id) { mutableStateOf(false) }
     var lastAutoCompactUsage by remember(currentConv?.id) { mutableStateOf(0L) }
-    LaunchedEffect(agyContextUsage?.usage, agyCompacting, isActivelyRunning, currentModel.contextLimit) {
-        val used = agyContextUsage?.usage ?: return@LaunchedEffect
-        val limit = currentModel.contextLimit
-        if (limit > 0 && used.toFloat() / limit >= 0.75f && !agyCompacting && !isActivelyRunning && used > lastAutoCompactUsage) {
-            lastAutoCompactUsage = used
-            viewModel.sendMessage("/${ai.antigem.data.remote.SlashCommandsCache.COMPACT}")
-        }
-    }
     val bridgeStatusMessage by viewModel.bridgeStatusMessage.collectAsState()
     val isServerOnline by viewModel.isServerOnline.collectAsState()
     val isReconnecting by viewModel.isReconnecting.collectAsState()
@@ -3652,6 +3644,15 @@ fun ChatScreen(
         navigation.chatScale = chatFontScale
         navigation.prepareHome = windowVisible && !showArtifactsDrawer && !showAccountsDialog &&
             !showThemePanel && !showPcSheet && overlaysForSettings?.menu == null && (overlaysForSettings?.sheets ?: 0) == 0
+    }
+
+    LaunchedEffect(agyContextUsage?.usage, agyCompacting, isActivelyRunning, currentModel.contextLimit) {
+        val used = agyContextUsage?.usage?.toLong() ?: return@LaunchedEffect
+        val limit = currentModel.contextLimit
+        if (limit > 0 && used.toFloat() / limit >= 0.75f && !agyCompacting && !isActivelyRunning && used > lastAutoCompactUsage) {
+            lastAutoCompactUsage = used
+            viewModel.sendMessage("/${ai.antigem.data.remote.SlashCommandsCache.COMPACT}")
+        }
     }
 
     if (windowVisible && showClaudeLogin) {
